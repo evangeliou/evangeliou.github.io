@@ -14,18 +14,24 @@ const people = {
     graphic: 'lampa', background: 'lilac',
     text: 'Άλλη μια λάμπα κάηκε στο κλιμακοστάσιο. Ο διαχειριστής βιδώνει μια καινούργια κι ο κόσμος παίρνει μια μικρή αναβολή.'
   },
-  leila: {
-    graphic: 'boukali', background:'sky',
-    text: 'Αν η Λεϊλά άφηνε το μπουκάλι της ανοιχτό, ποιος θα τολμούσε να κοιτάξει μέσα; Εκεί φυλάει όσα βλέμματα έπεσαν πάνω της.'
-  },
-  mezzanine: {
-    graphic: 'kleidi', background:'mint',
-    text: 'Στον ημιώροφο, το ίδιο κλειδί ανοίγει την πόρτα στον Ευάγγελο και στη Νεκταρία. Η Νεκταρία επιστρέφει με το σούρουπο.'
-  },
-  above: {
-    graphic: 'xtena', background:'lilac',
-    text: 'Η κυρία Άνωθεν πενθεί την κόρη της. Στην άκρη κάθε τούφας αφήνει μια σταγόνα. Κανείς δεν την έχει δει με στεγνά μαλλιά.'
-  }
+  myrsini: {"graphic":"lampa","background":"mint","text":"Διδάσκει το θάρρος σε μέγεθος κουνουπιού."},
+  bzz: {"graphic":"lampa","background":"sky","text":"Έχει επινοήσει έναν ήχο για να μικραίνει τον φόβο."},
+  hair: {"graphic":"xtena","background":"lilac","text":"Κάποτε έκανε ένα ολόκληρο κτίριο να χάσει την αλαζονεία του."},
+  gossip: {"graphic":"karekla","background":"mint","text":"Αξιολογούν τον κόσμο από πλαστικές καρέκλες."},
+  above: {"graphic":"xtena","background":"sky","text":"Διατηρεί μια μικρή ποσότητα νερού από άλλον κόσμο."},
+  leila: {"graphic":"boukali","background":"lilac","text":"Διατηρεί ένα ιδιωτικό μουσείο ανθρώπινων βλεμμάτων."},
+  okay: {"graphic":"kleidi","background":"mint","text":"Δεν άφησε κανένα κουτάκι ασυμπλήρωτο."},
+  mezzanine: {"graphic":"kleidi","background":"sky","text":"Ένα κουδούνι με δύο ορίζοντες."},
+  nirupama: {"graphic":"lampa","background":"lilac","text":"Κάθε Πέμπτη απαντά με φως."},
+  piraeus: {"graphic":"boukali","background":"mint","text":"Κατοικεί σε λάθος λιμάνι."},
+  seeds: {"graphic":"boukali","background":"sky","text":"Μεταφέρει παρανόμως ένα καλοκαίρι."},
+  sea: {"graphic":"boukali","background":"lilac","text":"Φυλάει έναν ωκεανό για την αναχώρηση."},
+  maria: {"graphic":"boukali","background":"mint","text":"Μετρά τον έρωτα σε στάθμη νερού."},
+  giorgos: {"graphic":"kleidi","background":"sky","text":"Επισκευάζει βρύσες. Αγνοεί τις υπόλοιπες διαρροές."},
+  student: {"graphic":"boukali","background":"lilac","text":"Μελετά ποιο πένθος έχει ακόμη ρίζα."},
+  rena: {"graphic":"xtena","background":"mint","text":"Διεκδικεί τον ουρανό ως προσωπικό της ύφασμα."},
+  basement: {"graphic":"kleidi","background":"sky","text":"Πιστεύει πως κάθε σώμα οφείλει να γνωρίζει την κάθοδο."},
+  sixth: {"graphic":"kleidi","background":"lilac","text":"Συλλέγει σημειώματα χωρίς να απαντά."}
 };
 const swatches = {
   mint: {x:-185.6, y:-49.9, label:'Πράσινο', right:237.4},
