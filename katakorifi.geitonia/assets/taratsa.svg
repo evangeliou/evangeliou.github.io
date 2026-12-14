@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 198" preserveAspectRatio="none" fill="none" stroke="#000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <g id="aerial">
+   <path d="M0 0v-85m-24 13H24m-44-8v16m13-16v16M7-80v16m13-16v16M-4 0v-12h8V0"/>
+   <path d="M0-51 8-46v15" stroke-width="1"/>
+  </g>
+  <g id="tv">
+   <path d="M0 0v-68m-20 1 43-16m-40 9 4 11m6-14 3 10m7-15 5 13m4-16 5 12m3-15 4 11M-4 0v-8h8v8"/>
+  </g>
+  <g id="heater">
+   <path d="M0 0v-40h55v40m-55-39 18 39h55L55-39ZM0-15h11M21 0 4-36h49L69 0" />
+   <path d="M5-35h47L68-1H21Z" fill="#000" stroke="none"/>
+   <rect x="-7" y="-55" width="70" height="16" rx="8"/>
+   <path d="M54-55c-8 0-8 16 0 16M0-55c-7 0-7 16 0 16M-7-47h-5v47"/>
+  </g>
+  <g id="rail"><path d="M0 0v-19h100V0M10 0v-18M20 0v-18M30 0v-18M40 0v-18M50 0v-18M60 0v-18M70 0v-18M80 0v-18M90 0v-18" stroke-width="1.35"/></g>
+  <g id="flue"><path d="M-5 0v-17H5V0m-9-17v-6h8v6m-11-6H7l-7-4Z"/></g>
+  <g id="air"><rect width="38" height="22" rx="1"/><circle cx="25" cy="11" r="8"/><path d="M4 5h8M4 8h8M4 11h8m13-7v14m-7-7h14m-12-5 10 10M20 16 30 6" stroke-width="1.05"/></g>
+  <g id="blind"><path d="M0 42V0h53v42M26 0v42m-22 0V4h45v38M5 8h43M5 12h43M5 16h43m-43 4h43" /></g>
+ </defs>
+ <!-- Ηλιακός και απολήξεις -->
+ <path d="M-1 116h208v5H-1m197 0v80M95 116V88h70v28m-74-28v-5h78v5z"/>
+ <use xlink:href="#heater" transform="translate(-2 116) scale(.99)"/>
+ <use xlink:href="#tv" transform="translate(134 83) scale(.9)"/>
+ <path d="M148 83V37m-9 5h18m-14-3v6m10-6v6M175 116v-9h9v9m-6-9V68M176 68h5"/>
+ <path d="M-2 137h156l-17 33H-3m155-33v27l-15 6v-8H0m0 14h137v-6M151 121v16M13 176v24m90-24v24"/>
+ <path d="m22 137-17 32m47-32-17 32m47-32-17 32m47-32-17 32m47-32-17 32" stroke-width="1"/>
+ <path d="M200 201v-31h149v29m-153-35h157v6H196M215 164v-20h35v20m-39-20h43v-4h-43z"/>
+ <use xlink:href="#flue" transform="translate(225 140) scale(.72)"/>
+ <use xlink:href="#aerial" transform="translate(306 164) scale(.8)"/>
+ <path d="M252 164v-13h37v13m-29 0v-13m8 0v13m8 0v-13m7 0v13m46 0v-14h7v14"/>
+ <use xlink:href="#air" transform="translate(288 181) scale(.84)"/>
+ <!-- Απλωμένα ρούχα -->
+ <path d="M349 151h92v47m-98-47v-5h101v5h-95m16-5v-15h61v15m-4-15v15m-9-15v15m-9-15v15m-9-15v15m-9-15v15m-9-15v15"/>
+ <path d="M441 178h236v21m-241-21v-6h247v6H441M466 172V94m-5 0h10m145 78V94m-5 0h10"/>
+ <path d="M466 101q64 23 150 0"/>
+ <path d="M478 105l-2 23 9 2 3-23 4 24 10 1 1-22m12 2-1 44q26 3 52-1l-1-44m12-1-5 10 6 3 3-5 2 20 19-4-4-20 4 4 6-5-8-9M585 109q5 7 9-2"/>
+ <path d="M479 102v6m21-1v6m18-4v7m44-8v7m18-8v6m17-12 1 7" stroke-width="2.3"/>
+ <use xlink:href="#flue" transform="translate(648 172)"/>
+ <path d="M452 181v17m24-6h107m-40 0v8m-60-8v8"/>
+ <!-- Ρετιρέ -->
+ <path d="M677 136h248v64m-253-64v-6h258v6H677M679 136v66m32-72V84h75v46M706 84v-5h85v5zM723 130v-33h17v33m-4-17v4"/>
+ <use xlink:href="#aerial" transform="translate(759 79) scale(.87)"/>
+ <use xlink:href="#heater" transform="translate(817 130) scale(.85)"/>
+ <path d="M787 130v-6h22v6m-15-6v-22h7v22m-10-22h13m103 28v-12h6v12m-3-12V80m-13 6h28m-19-4v8m9-8v8"/>
+ <use xlink:href="#blind" transform="translate(707 153)"/>
+ <use xlink:href="#blind" transform="translate(827 153)"/>
+ <path d="M696 199v-20h210v20m-218-20h228M696 186h210m-174 0v14m28-14v14m29-14v14m29-14v14m29-14v14m29-14v14"/>
+ <path d="M925 186h111v15m-111-21h114v6H925m19-6v-13h66v13m-48-13v13m26-13v13m-15-13v13"/>
+ <!-- Κεραίες, καρέκλα και γάτα -->
+ <path d="M1036 158h248v42m-253-42v-5h258v5h-253m5 0v41m8-46v-19h43v19"/>
+ <use xlink:href="#tv" transform="translate(1071 134) scale(.67)"/>
+ <path d="M1128 153v-34h23v34m-23-14h22m-21-19 20 18m0-18-20 18m19-10h-16"/>
+ <path d="M1191 153c-7-2-9-8-8-15l-1-9 5 4 6-4v9c7 3 10 9 10 15m-9 0h20c9 0 8-9 2-7" fill="#000"/>
+ <use xlink:href="#air" transform="translate(1223 170)"/>
+ <path d="M1065 201v-30h54v30m-50 0v-26h46v25m-23-25v25m54 1v-30h54v30M1234 153v-10h26v10m-13-10v-25m-12 0h24"/>
+ <path d="M1284 121h128v80m-134-80v-5h139v5h-133m40-5V83h56v33m-60-33v-5h64v5z"/>
+ <use xlink:href="#flue" transform="translate(1338 78) scale(.8)"/>
+ <use xlink:href="#tv" transform="translate(1360 78) scale(.79)"/>
+ <path d="M1296 116V66m-9 4h18m-13-4v9m9-9v9M1303 148h89v53m-87-53-10 23h89l8-23M1295 171v5h89v-5m-71 5v25m58-25v25"/>
+ <path d="M1412 159h191m-198-6h198m-198 0v6h7v42m69-48v-24h113v24"/>
+ <use xlink:href="#heater" transform="translate(1517 129) scale(.94)"/>
+ <use xlink:href="#aerial" transform="translate(1460 153) scale(1.21)"/>
+ <path d="M1433 201v-18h155v18m-148-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18m14-18v18"/>
+</svg>
