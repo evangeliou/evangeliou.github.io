@@ -7,7 +7,8 @@
     "minutes": 4,
     "url": "/behemoth/",
     "image": "/behemoth/cover.png",
-    "alt": "Τσέλο, άδεια καρέκλα και κίτρινο δοξάρι"
+    "alt": "Τσέλο, άδεια καρέκλα και κίτρινο δοξάρι",
+    "related": "/kill.the.jockey/"
   },
   {
     "title": "Kill the Jockey: Η ΔΕΥΤΕΡΗ ΕΠΙΔΕΡΜΙΔΑ",
@@ -17,7 +18,8 @@
     "minutes": 8,
     "url": "/kill.the.jockey/",
     "image": "/kill.the.jockey/cover.png",
-    "alt": "Σιλουέτα αλόγου και ανθρώπινου προσώπου"
+    "alt": "Σιλουέτα αλόγου και ανθρώπινου προσώπου",
+    "related": "/behemoth/"
   },
   {
     "title": "Η ΓΕΝΙΑ ΠΟΥ ΕΚΑΝΕ RESTART ΜΕ ΕΝΑ ΣΤΥΛΟ BIC",
@@ -27,6 +29,7 @@
     "minutes": 7,
     "url": "/bic/",
     "image": "/bic/cover.png",
-    "alt": "Μαύρη κασέτα με κίτρινο στυλό Bic"
+    "alt": "Μαύρη κασέτα με κίτρινο στυλό Bic",
+    "related": "/behemoth/"
   }
 ]
