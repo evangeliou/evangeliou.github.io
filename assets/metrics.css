@@ -1,0 +1,15 @@
+body .ve-notice[hidden],body #ve-details[hidden]{display:none!important}
+body aside.ve-notice{display:block;position:fixed;inset:auto auto 18px 18px;box-sizing:border-box;z-index:2147483600;background:#fff;color:#111;max-height:calc(100dvh - 36px);overflow:auto;width:min(438px,calc(100vw - 36px));padding:22px;border:1px solid #111;margin:0;font:400 15px/1.48 Literata,Georgia,serif;text-align:left;letter-spacing:normal;text-transform:none}
+body aside.ve-notice p{margin:15px 0;color:#111;font:inherit;text-align:left;letter-spacing:normal}
+#ve-head{font:900 20px/1.12 Roboto,Arial,sans-serif;letter-spacing:-.03em}
+#ve-head span{display:block;font-weight:100}
+body aside.ve-notice button,body button.ve-control{appearance:none;display:inline-block;position:static;width:auto;height:auto;background:white;color:#111;font:800 12px/1.35 Roboto,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;border:none;border-radius:0;margin:0;padding:9px 0;text-transform:none;transform:none}
+body button.ve-control{background:transparent;color:inherit;font-size:11px;letter-spacing:.08em}
+body .ve-notice .ve-options{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+body .ve-notice .ve-options button{padding:10px 3px;border:1px solid #111;min-height:44px;text-align:center}
+body .ve-notice .ve-options button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+body .ve-notice button:is(:hover,:focus-visible),body button.ve-control:is(:hover,:focus-visible){background:#FFF44F;color:#111}
+body .ve-notice button.ve-settings{font-weight:400;margin:6px 0 -7px}
+body #ve-details a{font:500 14px Roboto,Arial,sans-serif!important;color:#111;text-decoration:underline}
+@media(max-width:480px){body aside.ve-notice{inset:auto auto 9px 9px;padding:15px;width:calc(100vw - 18px);font-size:14px}body .ve-notice .ve-options button{font-size:11px}}
+@media print{body .ve-notice,body footer button.ve-control{display:none!important}}

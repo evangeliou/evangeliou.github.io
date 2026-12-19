@@ -1,0 +1,138 @@
+(()=>{
+'use strict';
+const key='ve-stats-v1', age=180*86400000;
+const path=location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'')+'/',slug=path.slice(1,-1)||'home';
+const footer=document.querySelector('footer');
+const control=document.createElement('button');
+control.type='button';control.className='ve-control';control.textContent='ΡΥΘΜΙΣΕΙΣ ΑΠΟΡΡΗΤΟΥ';
+footer?.append(control);
+const box=document.createElement('aside');
+box.className='ve-notice';box.hidden=true;box.setAttribute('aria-labelledby','ve-head');box.lang='el';
+box.innerHTML=`<div id="ve-head">ΛΙΓΑ ΛΟΓΙΑ ΓΙΑ ΤΑ COOKIES<span lang="en">A FEW WORDS ABOUT COOKIES</span></div>
+<p>Να μετράμε συγκεντρωτικά τις επισκέψεις και τις ενέργειές σας με το GoatCounter χωρίς διαφημιστικά cookies; Η επιλογή σας δεν επηρεάζει την πρόσβαση στο περιεχόμενο.</p>
+<div class="ve-options"><button type="button" data-choice="yes">ΑΠΟΔΟΧΗ ΟΛΩΝ</button><button type="button" data-choice="no">ΑΠΟΡΡΙΨΗ ΟΛΩΝ</button></div>
+<button type="button" class="ve-settings" aria-expanded="false" aria-controls="ve-details">ΡΥΘΜΙΣΕΙΣ ↗</button>
+<div id="ve-details" hidden><p>Η μόνη προαιρετική λειτουργία είναι τα στατιστικά. Με συναίνεση στέλνουμε σελίδα, πηγή επισκεψιμότητας, στοιχεία συσκευής και ενέργειες όπως πρόοδο ανάγνωσης και θέασης. Η υπηρεσία επεξεργάζεται προσωρινά τη διεύθυνση IP. Η επιλογή μένει στη συσκευή για 180 ημέρες. Αλλάζει από το υποσέλιδο.</p><a href="/privacy/#statistics">Απόρρητο και cookies ↗</a></div>`;
+document.body.append(box);
+const settings=box.querySelector('.ve-settings'),details=box.querySelector('#ve-details');
+function expand(on){settings.setAttribute('aria-expanded',String(on));details.hidden=!on}
+settings.onclick=()=>expand(details.hidden);
+control.onclick=()=>{box.hidden=false;expand(true);box.querySelector('button').focus({preventScroll:true})};
+const manage=document.querySelector('#ve-manage');
+if(manage){const btn=control.cloneNode(true);btn.onclick=control.onclick;manage.append(btn)}
+let choice=null,active=false,stop=()=>{},expiry=0;
+function read(){
+ try{const item=JSON.parse(localStorage.getItem(key));if(item&&['yes','no'].includes(item.value)&&item.until>Date.now()&&item.until<=Date.now()+age)return item;if(item)localStorage.removeItem(key)}catch{}
+ return null
+}
+function update(item){
+ choice=item?.value; expiry=item?.until||0;
+ box.hidden=!!choice||slug==='privacy';
+ box.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===choice)));
+ if(choice!=='yes'&&active){active=false;stop()}
+ if(choice==='yes'&&!active){active=true;stop=start()}
+}
+box.addEventListener('click',e=>{
+ const value=e.target.dataset.choice;if(!value)return;
+ const item={value,until:Date.now()+age};
+ try{localStorage.setItem(key,JSON.stringify(item))}catch{}
+ update(item);expand(false);control.focus({preventScroll:true})
+});
+box.onkeydown=e=>{if(e.key==='Escape'){box.hidden=true;control.focus({preventScroll:true})}};
+window.addEventListener('storage',e=>{if(!e.key||e.key===key)update(read())});
+window.addEventListener('pageshow',e=>{if(e.persisted)update(read())});
+function start(){
+ const ac=new AbortController(),once=new Set(),tasks=[];
+ function on(target,type,fn){target.addEventListener(type,fn,{signal:ac.signal,passive:true})}
+ function send(p,t,event=true){
+  if(!active||Date.now()>=expiry||once.has(p))return;
+  once.add(p);
+  const params=new URLSearchParams({p,t,e:event?'1':'0',rnd:String(Math.random())});
+  if(!event){
+   try{const ref=new URL(document.referrer);if(/^https?:$/.test(ref.protocol)&&ref.origin!==location.origin)params.set('r',ref.origin+'/')}catch{}
+   params.set('s',[screen.width,screen.height,window.devicePixelRatio||1].join(','))
+  }
+  fetch('https://evangeliou.goatcounter.com/count?'+params,{mode:'no-cors',credentials:'omit',cache:'no-store',keepalive:true,referrerPolicy:'origin',signal:ac.signal}).catch(()=>{})
+ }
+ send(path,document.title,false);
+ const tag=(id,title)=>send(id+'/'+slug,title+' · '+slug);
+ on(document,'click',e=>{
+  const a=e.target.closest('a,button');if(!a)return;
+  if(a.dataset.floor!==undefined||a.dataset.lift!==undefined){
+   const lift=a.hasAttribute('data-lift'),n=lift?a.dataset.lift:a.dataset.floor;
+   const name=lift?'asanser':'katopsi',title=lift?'Ασανσέρ':'Κάτοψη';
+   tag('book/use/'+name,title);tag('book/'+name+'/floor-'+n,title+' · '+(n==='0'?'Ισόγειο':'Όροφος '+n))
+  }
+  if(a.id.startsWith('shaft-'))tag('book/use/fotagogos','Φωταγωγός');
+  if(a.dataset.lang||a.dataset.dataLang||(['el','en'].includes(a.id)&&slug==='anefeli')){
+   const l=a.dataset.lang||a.dataset.dataLang||a.id;
+   tag('language/'+l+(a.dataset.dataLang?'/anatomy':''),'Επιλογή γλώσσας '+l)
+  }
+  if(a.dataset.share)tag('share/'+a.dataset.share,'Επιλογή κοινοποίησης '+a.dataset.share);
+  if(a.protocol==='mailto:')tag('contact/email','Κλικ email');
+  if(a.protocol==='https:'&&a.origin!==location.origin){
+    const h=a.hostname.replace(/^www\./,'');
+    if(h==='kapaekdotiki.gr')tag('book/buy','Προς Κάπα Εκδοτική');
+    else if(['instagram.com','facebook.com'].includes(h)&&slug==='contact')tag('contact/'+h,'Επικοινωνία '+h);
+    else tag('out/'+h+(a.closest('#press')?'/'+Array.from(document.querySelectorAll('#press a')).indexOf(a):''),'Έξοδος προς '+h)
+  }
+ });
+ on(document,'input',e=>{if(e.target.id==='shaft-range')tag('book/use/fotagogos','Φωταγωγός')});
+ const names={katopsi:'Κάτοψη',asanser:'Ασανσέρ',fotagogos:'Φωταγωγός',gallery:'Φωτογραφικό αρχείο',anatomy:'Ανατομία της συνύπαρξης',press:'Δημοσιεύματα'};
+ for(const id of Object.keys(names)){
+  const section=document.getElementById(id);if(!section)continue;
+  let time=0;
+  tasks.push(dt=>{const b=section.getBoundingClientRect();if(Math.min(b.bottom,innerHeight)-Math.max(0,b.top)>.35*Math.min(innerHeight,b.height))time+=dt;if(time>=2)tag('section/'+id,names[id])})
+ }
+ if(slug==='chiography.project'){
+  const img=document.getElementById('large');
+  if(img)on(img,'load',()=>{const file=img.src.split('/').pop();if(img.closest('dialog[open]')&&/^\d+\.jpg$/i.test(file))tag('photo/'+file,'Μεγέθυνση '+file)})
+ }
+ const article=document.querySelector('#reading-plus')&&document.querySelector('article');
+ if(article){
+  let seconds=0,last=performance.now(),seen=new Set();
+  for(const type of ['scroll','keydown','pointerdown','touchmove'])on(window,type,()=>last=performance.now());
+  const estimate=article.innerText.trim().split(/\s+/).length/4;
+  tasks.push(dt=>{
+   const b=article.getBoundingClientRect();
+   if(performance.now()-last>60000||b.top>=innerHeight||b.bottom<=0||!b.height)return;
+   seconds+=dt;
+   for(let j=0;j<100;j++){const y=b.top+b.height*(j+.5)/100;if(y>0&&y<innerHeight)seen.add(j)}
+   for(const n of [25,50,75,100]){
+    let count=0;for(let j=0;j<n;j++)if(seen.has(j))count++;
+    if(count>=n*.92&&seen.has(n-1)&&seconds>=Math.max(3,estimate*n/200))tag('read/'+n,'Εκτίμηση ανάγνωσης '+n+'%')
+   }
+  })
+ }
+ const video=document.querySelector('video#video');
+ if(video){
+  let coverage=0,played=[],from=null,paused=false,started=false;
+  function sample(){
+   const t=video.currentTime,d=video.duration;
+   if(from===null||video.seeking||!isFinite(d)||!d||t<=from)return;
+   played.push([from,t]);from=t;
+   const merged=[];for(const range of played.sort((a,b)=>a[0]-b[0])){
+    const prev=merged[merged.length-1];if(prev&&range[0]<=prev[1])prev[1]=Math.max(prev[1],range[1]);else merged.push(range)
+   }
+   played=merged;
+   const total=coverage=played.reduce((s,r)=>s+r[1]-r[0],0);
+   for(const n of [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17])if(total>=60*n)tag('film/min-'+n,'Θέαση · '+n+'′');
+   for(const n of [25,50,75,90])if(total>=d*n/100)tag('film/'+n,'Θέαση '+n+'%');
+   if(video.ended&&total>=d*.98)tag('film/complete','Ολοκληρωμένη θέαση')
+  }
+  function playing(){tag('film/start','Έναρξη ταινίας');if(paused)tag('film/resume','Συνέχεια μετά από παύση');started=true;paused=false;from=video.currentTime}
+  on(video,'playing',playing);if(!video.paused&&!video.seeking&&video.readyState>=3)playing();
+  on(video,'timeupdate',sample);
+  on(video,'seeking',()=>{from=null});
+  on(video,'seeked',()=>{if(!video.paused)from=video.currentTime});
+  on(video,'pause',()=>{sample();from=null;if(started&&!video.ended){paused=true;tag('film/pause','Παύση')}});
+  on(video,'ended',()=>{sample();if(coverage>=video.duration*.98)tag('film/complete','Ολοκληρωμένη θέαση');tag('film/end','Έφτασε στο τέλος')});
+  on(document,'fullscreenchange',()=>{if(document.fullscreenElement?.contains(video))tag('film/fullscreen','Πλήρης οθόνη')});
+  on(video,'webkitbeginfullscreen',()=>tag('film/fullscreen','Πλήρης οθόνη'))
+ }
+ let prev=performance.now();
+ const timer=tasks.length?setInterval(()=>{const now=performance.now(),dt=Math.min(1,(now-prev)/1000);prev=now;if(!document.hidden&&document.hasFocus())tasks.forEach(f=>f(dt))},750):null;
+ return ()=>{ac.abort();clearInterval(timer)}
+}
+update(read());
+})();
