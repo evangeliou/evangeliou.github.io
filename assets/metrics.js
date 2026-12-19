@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const key='ve-stats-v1', age=180*86400000;
+const key='ve-stats-v1', age=90*86400000;
 const path=location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'')+'/',slug=path.slice(1,-1)||'home';
 const footer=document.querySelector('footer');
 const control=document.createElement('button');
@@ -12,7 +12,7 @@ box.innerHTML=`<div id="ve-head">ΛΙΓΑ ΛΟΓΙΑ ΓΙΑ ΤΑ COOKIES<span la
 <p>Να μετράμε συγκεντρωτικά τις επισκέψεις και τις ενέργειές σας με το GoatCounter χωρίς διαφημιστικά cookies; Η επιλογή σας δεν επηρεάζει την πρόσβαση στο περιεχόμενο.</p>
 <div class="ve-options"><button type="button" data-choice="yes">ΑΠΟΔΟΧΗ ΟΛΩΝ</button><button type="button" data-choice="no">ΑΠΟΡΡΙΨΗ ΟΛΩΝ</button></div>
 <button type="button" class="ve-settings" aria-expanded="false" aria-controls="ve-details">ΡΥΘΜΙΣΕΙΣ ↗</button>
-<div id="ve-details" hidden><p>Η μόνη προαιρετική λειτουργία είναι τα στατιστικά. Με συναίνεση στέλνουμε σελίδα, πηγή επισκεψιμότητας, στοιχεία συσκευής και ενέργειες όπως πρόοδο ανάγνωσης και θέασης. Η υπηρεσία επεξεργάζεται προσωρινά τη διεύθυνση IP. Η επιλογή μένει στη συσκευή για 180 ημέρες. Αλλάζει από το υποσέλιδο.</p><a href="/privacy/#statistics">Απόρρητο και cookies ↗</a></div>`;
+<div id="ve-details" hidden><p>Η μόνη προαιρετική λειτουργία είναι τα στατιστικά. Με συναίνεση στέλνουμε σελίδα, πηγή επισκεψιμότητας, στοιχεία συσκευής και ενέργειες όπως πρόοδο ανάγνωσης και θέασης. Η υπηρεσία επεξεργάζεται προσωρινά τη διεύθυνση IP. Η επιλογή μένει στη συσκευή για 90 ημέρες. Αλλάζει από το υποσέλιδο.</p><a href="/privacy/#statistics">Απόρρητο και cookies ↗</a></div>`;
 document.body.append(box);
 const settings=box.querySelector('.ve-settings'),details=box.querySelector('#ve-details');
 function expand(on){settings.setAttribute('aria-expanded',String(on));details.hidden=!on}
@@ -21,8 +21,24 @@ control.onclick=()=>{box.hidden=false;expand(true);box.querySelector('button').f
 const manage=document.querySelector('#ve-manage');
 if(manage){const btn=control.cloneNode(true);btn.onclick=control.onclick;manage.append(btn)}
 let choice=null,active=false,stop=()=>{},expiry=0;
+function makeChoice(value,since=Date.now()){
+ return {value,since,until:since+age}
+}
 function read(){
- try{const item=JSON.parse(localStorage.getItem(key));if(item&&['yes','no'].includes(item.value)&&item.until>Date.now()&&item.until<=Date.now()+age)return item;if(item)localStorage.removeItem(key)}catch{}
+ try{
+  const item=JSON.parse(localStorage.getItem(key));
+  if(!item)return null;
+  // Older records stored only the end of a 180-day period.
+  const legacy=item.since===undefined;
+  const since=legacy?item.until-180*86400000:item.since;
+  const now=Date.now();
+  if(['yes','no'].includes(item.value)&&Number.isFinite(since)&&since<=now&&now<since+age){
+   const current=makeChoice(item.value,since);
+   if(legacy){try{localStorage.setItem(key,JSON.stringify(current))}catch{}}
+   return current
+  }
+  localStorage.removeItem(key)
+ }catch{}
  return null
 }
 function update(item){
@@ -34,7 +50,7 @@ function update(item){
 }
 box.addEventListener('click',e=>{
  const value=e.target.dataset.choice;if(!value)return;
- const item={value,until:Date.now()+age};
+ const item=makeChoice(value);
  try{localStorage.setItem(key,JSON.stringify(item))}catch{}
  update(item);expand(false);control.focus({preventScroll:true})
 });
