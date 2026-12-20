@@ -27,5 +27,38 @@ button[aria-pressed=true] .expose{animation-play-state:paused}
 <rect class="expose" x="340" y="30" width="310" height="540" fill="#FFF44F"/>
 </g>
 <path class="expose beam" d="M296 577H696" stroke="#FFF44F" stroke-width="6"/>
-</svg><h2>ΣΥΝΕΝΤΕΥΞΗ<span>ΣΤΟ PHOTOLOGIO ↗</span></h2></a><a href="/vice.interview/" class="vice-project"><svg viewBox="0 0 240 300" aria-hidden="true"><rect x="61" y="38" width="118" height="224" fill="white" stroke="#111" stroke-width="5"/><g class="vice-door-panel"><path d="M64 40H176V260H64Z" fill="#111"/><circle cx="158" cy="153" r="4" fill="white"/></g></svg><h2 lang="el">ΣΥΝΕΝΤΕΥΞΗ<span>ΣΤΟ VICE ↗</span></h2></a></section><footer class="has-notice"><span>VANGELIS EVANGELIOU</span><span>ATHENS, GREECE</span><a class="privacy-link" href="/privacy/" lang="el">ΑΠΟΡΡΗΤΟ ΚΑΙ COOKIES<span lang="en">PRIVACY &amp; COOKIES</span></a></footer></main></body></html>
+</svg><h2>ΣΥΝΕΝΤΕΥΞΗ<span>ΣΤΟ PHOTOLOGIO ↗</span></h2></a><a href="/vice.interview/" class="vice-project"><svg xmlns="http://www.w3.org/2000/svg" class="seventh-resident" role="img" aria-label="Ο έβδομος ένοικος. Έξι μαύρες καρέκλες κρατούν ανοιχτή τη θέση της κίτρινης όταν εκείνη αποχωρεί." viewBox="0 0 300 360"><g transform="translate(150 134)" fill="#111"><g transform="rotate(51.4286)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="rotate(102.8571)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="rotate(154.2857)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="rotate(-154.2857)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="rotate(-102.8571)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="rotate(-51.4286)"><g transform="translate(0 95)"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g><g transform="translate(0 181)" fill="#FFF44F"><path d="M-23-23H23Q26-23 26-20L23 14Q23 17 20 17H-20Q-23 17-23 14L-26-20Q-26-23-23-23Z M-21 16H-16V26H-21Z M16 16H21V26H16Z M-29 21Q0 28 29 21V29Q0 37-29 29Z"/></g></g></svg><h2 lang="el">ΣΥΝΕΝΤΕΥΞΗ<span>ΣΤΟ VICE ↗</span></h2></a></section><footer class="has-notice"><span>VANGELIS EVANGELIOU</span><span>ATHENS, GREECE</span><a class="privacy-link" href="/privacy/" lang="el">ΑΠΟΡΡΗΤΟ ΚΑΙ COOKIES<span lang="en">PRIVACY &amp; COOKIES</span></a></footer></main><script>
+(()=>{
+ const scene=document.querySelector('.seventh-resident');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ if(!scene || reduce.matches || !('IntersectionObserver' in window))return;
+ const chairs=Array.from(scene.firstElementChild.children);
+ const guest=chairs.pop();
+ const end=chairs.map(chair=>chair.getAttribute('transform'));
+ const start=[30,90,150,-150,-90,-30];
+ const ease=x=>{x=Math.max(0,Math.min(x,1));return x*x*(3-2*x)};
+ function pose(ms){
+   const open=ease((ms-1000)/2100);
+   chairs.forEach((chair,i)=>{
+     const angle=start[i]+(parseFloat(end[i].slice(7))-start[i])*open;
+     chair.setAttribute('transform',open===1?end[i]:'rotate('+angle+')');
+   });
+   const joined=ease((ms-2550)/2250)-ease((ms-8400)/2600);
+   guest.setAttribute('transform','translate(0 '+(181-86*joined)+')');
+ }
+ pose(0);
+ const observer=new IntersectionObserver(entries=>{
+   if(!entries.some(entry=>entry.isIntersecting))return;
+   observer.disconnect();
+   const began=performance.now();
+   function step(now){
+     const ms=reduce.matches?11000:now-began;
+     pose(ms);
+     if(ms<11000)requestAnimationFrame(step);
+   }
+   requestAnimationFrame(step);
+ },{threshold:0.55});
+ observer.observe(scene);
+})();
+</script></body></html>
 
