@@ -6,3 +6,10 @@ html body footer.has-notice a.privacy-link{display:block;flex:0 0 100%;width:fit
 html body footer.has-notice a.privacy-link span{display:block;font:300 11px/1.5 Roboto,Arial,sans-serif!important;letter-spacing:.11em}
 html body footer.has-notice a.privacy-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px;text-decoration-color:#FFF44F;text-decoration-thickness:3px}
 @media print{footer .privacy-link{display:none!important}}
+/* Unified long-form reading typography, based on VICE. */
+body:has(.reading-tools) main p,body:has(.reading-tools) details p{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
+body:has(.reading-tools) main p:not(figure p):not(.hero p),body:has(.reading-tools) details p{font-size:clamp(18px,2vw,24px)}
+body:has(.reading-tools) main p:not(figure p):not(.hero p){margin-bottom:1.3em}
+body article{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;font-size:calc(clamp(18px,2vw,24px) * var(--reading-scale,1))}
+body article p:not(figure p):not(.related p):not(.text-share p){font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
+body .entry p:not(.gallery .entry p),body .empty{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65}
