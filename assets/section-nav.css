@@ -1,0 +1,34 @@
+/* Common first row on detail pages. Keep local actions on the next row. */
+nav.ve-section-nav {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:8px;
+  width:100%;
+  flex:0 0 100%;
+  grid-column:1/-1;
+  box-sizing:border-box;
+}
+nav.ve-section-nav > a {
+  display:inline-block;
+  color:inherit;
+  text-decoration:none;
+  white-space:nowrap;
+  font:800 clamp(10px,2.7vw,12px)/1.55 Roboto,Arial,sans-serif;
+  letter-spacing:.075em;
+  padding:6px 0;
+}
+nav.ve-section-nav > a:last-child {margin-left:auto;text-align:right}
+nav.ve-section-nav > a:is(:hover,:focus-visible) {background:#fff44f;color:#111}
+header.ve-detail {flex-wrap:wrap;row-gap:12px}
+header.ve-detail > .order {margin-left:auto}
+header.ve-detail > .ve-language {margin-left:auto}
+header.ve-book-detail {display:grid;grid-template-columns:minmax(0,1fr) auto}
+header.ve-book-detail > span {grid-row:2;grid-column:1;text-align:left}
+header.ve-book-detail > a.order {grid-row:2;grid-column:2}
+.front > nav.ve-section-nav {padding:12px var(--gutter) 0}
+@media(max-width:360px) {
+  nav.ve-section-nav > a {font-size:clamp(8px,2.9vw,10px);letter-spacing:.025em}
+}
+@media print {nav.ve-section-nav{display:none}}
