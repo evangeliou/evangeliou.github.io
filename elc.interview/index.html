@@ -44,7 +44,7 @@ button{color:#111;font-family:inherit}
 @keyframes submerge{0%,13%,100%{transform:translateY(0)}48%,74%{transform:translateY(286px)}}@keyframes groundrise{0%,13%,100%{transform:translateY(0)}48%,74%{transform:translateY(-28px)}}
 .intro{max-width:850px;margin:0 auto clamp(35px,7vw,100px)}
 .prose{min-width:0}
-body:has(.reading-tools) main .prose p{font:300 calc(clamp(18px,2vw,24px) * var(--reading-scale))/1.65 Roboto,Arial,sans-serif;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;margin:0 0 1.3em}
+body:has(.reading-tools) main .prose p{font:300 calc(clamp(18px,2vw,24px) * var(--reading-scale))/1.65 Roboto,Arial,sans-serif;font-size:calc(clamp(18px,2vw,24px) * var(--reading-scale)) !important;text-align:justify;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;margin:0 0 1.3em}
 body:has(.reading-tools) main .prose p:last-child{margin-bottom:0}
 .prose strong{font-weight:800}
 .qa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:clamp(24px,5vw,70px);border-top:1px solid #111;padding:clamp(26px,4vw,58px) 0;align-items:start}
