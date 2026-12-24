@@ -190,5 +190,10 @@
   <url>
     <loc>https://vangelisevangeliou.site/workshops/</loc>
   </url>
+  <url>
+    <loc>https://vangelisevangeliou.site/elc.interview/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/elc.interview/cover.png</image:loc></image:image>
+  </url>
 </urlset>
+
 
