@@ -31,11 +31,31 @@
 .contact-status[data-state=error]{padding:12px 15px;border-left:3px solid #111}
 .contact-challenge{max-width:100%;min-width:0}
 .contact-links{padding-top:24px}
+/* Social profile links: original brand colors, unobtrusive movement. */
+.contact-socials{display:flex;align-items:center;gap:18px;margin:0 0 30px;padding:0 0 22px;border-bottom:1px solid #ddd}
+.inside .contact-content .contact-socials a{display:grid;place-items:center;width:58px;height:58px;flex:0 0 58px;border-radius:12px;background:transparent;text-decoration:none;outline-offset:5px;-webkit-tap-highlight-color:transparent}
+.contact-socials svg{display:block;width:46px;height:46px;overflow:visible;transform-origin:center;animation:contact-social-sway 5s ease-in-out infinite}
+.contact-socials a:nth-child(2) svg{animation-delay:-2.5s}
+.inside .contact-content .contact-socials a:is(:hover,:focus-visible){background:transparent}
+.contact-socials a:is(:hover,:focus-visible) svg{animation:none;transform:translateY(-3px) scale(1.09)}
+.contact-socials a:focus-visible{outline:2px solid #111}
+@keyframes contact-social-sway{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.contact-socials svg,.contact-socials a:is(:hover,:focus-visible) svg{animation:none;transform:none}}
+@media(max-width:480px){.contact-socials{gap:12px;margin-bottom:24px;padding-bottom:18px}}
+
 @media(max-width:760px){.inside .contact-content{max-width:100%}.contact-form{gap:18px}}
 </style>
 </head>
 <body><main class="inside"><a href="/" lang="el" class="back ve-home">← ΑΡΧΙΚΗ ΣΕΛΙΔΑ</a>
 <h1>ΕΠΙΚΟΙΝΩΝΙΑ<span lang="en">CONTACT</span></h1><div class="profile"><div class="portrait"><svg viewBox="0 0 240 300" aria-hidden="true" fill="#111"><path d="M14 88h212v130H14z"/><path class="float" fill="#FFF44F" d="M36 58h168v79l-84 51-84-51z"/><path d="M14 104l106 70 106-70v112H14z"/></svg></div><article class="contact-content">
+<div class="contact-socials" role="group" aria-label="Κοινωνικά δίκτυα">
+  <a href="https://www.facebook.com/evangeliou" target="_blank" rel="noopener noreferrer" aria-label="Βαγγέλης Ευαγγελίου στο Facebook" title="Facebook">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#0866FF"/><path fill="#fff" d="M16.67 15.47l.53-3.47h-3.33V9.75c0-.95.47-1.88 1.96-1.88h1.51V4.91s-1.37-.23-2.69-.23c-2.74 0-4.53 1.66-4.53 4.66V12H7.08v3.47h3.04V23.85a12.2 12.2 0 0 0 3.75 0v-8.38z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/vangelis.evangeliou/" target="_blank" rel="noopener noreferrer" aria-label="Βαγγέλης Ευαγγελίου στο Instagram" title="Instagram">
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><radialGradient id="contact-ig-gradient" cx="30%" cy="107%" r="104%"><stop offset="0" stop-color="#FFDD55"/><stop offset=".18" stop-color="#FFDD55"/><stop offset=".49" stop-color="#FF543E"/><stop offset=".76" stop-color="#C837AB"/><stop offset="1" stop-color="#515BD4"/></radialGradient></defs><rect width="48" height="48" rx="12" fill="url(#contact-ig-gradient)"/><rect x="10" y="10" width="28" height="28" rx="8" fill="none" stroke="#fff" stroke-width="2.8"/><circle cx="24" cy="24" r="7" stroke="#fff" stroke-width="2.8" fill="none"/><circle cx="32.5" cy="15.5" r="1.8" fill="#fff"/></svg>
+  </a>
+</div>
 <form class="contact-form" id="contact-form" action="https://formspree.io/f/mwlbaovn" method="POST" aria-label="Φόρμα επικοινωνίας">
   <div class="contact-field"><label for="contact-name">ΟΝΟΜΑΤΕΠΩΝΥΜΟ</label><input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="200"></div>
   <div class="contact-field"><label for="contact-email">EMAIL</label><input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
@@ -47,7 +67,7 @@
   <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true"></p>
   <noscript><p class="contact-note">Για τη φόρμα απαιτείται JavaScript. Μπορείτε να επικοινωνήσετε μέσω του email που εμφανίζεται παρακάτω.</p></noscript>
 </form>
-<div class="contact-links"><p><a href="mailto:contact@vangelisevangeliou.site">contact@vangelisevangeliou.site</a></p><p><a href="https://www.facebook.com/evangeliou">Facebook ↗</a></p><p><a href="https://www.instagram.com/vangelis.evangeliou/">Instagram ↗</a></p></div></article></div><footer class="has-notice"><span>VANGELIS EVANGELIOU</span><span>ATHENS, GREECE</span><a class="privacy-link" href="/privacy/" lang="el">ΑΠΟΡΡΗΤΟ ΚΑΙ COOKIES<span lang="en">PRIVACY &amp; COOKIES</span></a></footer></main><script>
+<div class="contact-links"><p><a href="mailto:contact@vangelisevangeliou.site">contact@vangelisevangeliou.site</a></p></div></article></div><footer class="has-notice"><span>VANGELIS EVANGELIOU</span><span>ATHENS, GREECE</span><a class="privacy-link" href="/privacy/" lang="el">ΑΠΟΡΡΗΤΟ ΚΑΙ COOKIES<span lang="en">PRIVACY &amp; COOKIES</span></a></footer></main><script>
 (function(){
   'use strict';
   const form=document.getElementById('contact-form');
