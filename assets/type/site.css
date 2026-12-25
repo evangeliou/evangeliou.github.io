@@ -2,10 +2,7 @@
 @font-face{font-family:Literata;src:url('/assets/type/literata.woff2') format('woff2');font-weight:200 900;font-display:swap}
 @font-face{font-family:Inter;src:url('/assets/type/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
 html body footer.has-notice{flex-wrap:wrap}
-html body footer.has-notice a.privacy-link{display:block;flex:0 0 100%;width:fit-content;max-width:100%;margin:16px 0 0;padding:6px 0;color:inherit;text-decoration:none;text-align:left;font:800 11px/1.5 Roboto,Arial,sans-serif!important;letter-spacing:.11em}
-html body footer.has-notice a.privacy-link span{display:block;font:300 11px/1.5 Roboto,Arial,sans-serif!important;letter-spacing:.11em}
-html body footer.has-notice a.privacy-link:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px;text-decoration-color:#FFF44F;text-decoration-thickness:3px}
-@media print{footer .privacy-link{display:none!important}}
+
 /* Unified long-form reading typography, based on VICE. */
 body:has(.reading-tools) main p,body:has(.reading-tools) details p{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
 body:has(.reading-tools) main p:not(figure p):not(.hero p),body:has(.reading-tools) details p{font-size:clamp(18px,2vw,24px)}
@@ -13,3 +10,12 @@ body:has(.reading-tools) main p:not(figure p):not(.hero p){margin-bottom:1.3em}
 body article{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;font-size:calc(clamp(18px,2vw,24px) * var(--reading-scale,1))}
 body article p:not(figure p):not(.related p):not(.text-share p){font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
 body .entry p:not(.gallery .entry p),body .empty{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65}
+
+/* Unified website design credit; never translate or uppercase the supplied signature. */
+html body footer{flex-wrap:wrap}
+html body footer .ve-site-credit{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:12px;width:100%;flex:0 0 100%;grid-column:1/-1;color:inherit;font:800 clamp(10px,1vw,12px)/1.5 Roboto,Arial,sans-serif!important;letter-spacing:.045em;text-transform:none!important}
+html body footer .ve-site-credit:not(:first-child){border-top:1px solid currentColor;padding-top:15px;margin-top:18px}
+html body footer .ve-site-credit span{font:inherit!important;letter-spacing:inherit;text-transform:none!important;overflow-wrap:normal;min-width:0}
+html body footer .ve-site-credit span:last-child{text-align:right}
+html body footer .privacy-link,html body footer .ve-control{display:none!important}
+@media(max-width:480px){html body footer .ve-site-credit{gap:9px;font-size:10px!important;letter-spacing:.015em}}

@@ -2,24 +2,24 @@
 'use strict';
 const key='ve-stats-v1', age=90*86400000;
 const path=location.pathname.replace(/index\.html$/,'').replace(/\/+$/,'')+'/',slug=path.slice(1,-1)||'home';
-const footer=document.querySelector('footer');
-const control=document.createElement('button');
-control.type='button';control.className='ve-control';control.textContent='ΡΥΘΜΙΣΕΙΣ ΑΠΟΡΡΗΤΟΥ';
-footer?.append(control);
+const manage=document.querySelector('#ve-manage');
+const control=manage?document.createElement('button'):null;
+if(control){
+ control.type='button';control.className='ve-control';control.textContent='ΡΥΘΜΙΣΕΙΣ ΑΠΟΡΡΗΤΟΥ';
+ manage.append(control);
+}
 const box=document.createElement('aside');
 box.className='ve-notice';box.hidden=true;box.setAttribute('aria-labelledby','ve-head');box.lang='el';
 box.innerHTML=`<div id="ve-head">ΛΙΓΑ ΛΟΓΙΑ ΓΙΑ ΤΑ COOKIES<span lang="en">A FEW WORDS ABOUT COOKIES</span></div>
 <p>Να μετράμε συγκεντρωτικά τις επισκέψεις και τις ενέργειές σας με το GoatCounter χωρίς διαφημιστικά cookies; Η επιλογή σας δεν επηρεάζει την πρόσβαση στο περιεχόμενο.</p>
 <div class="ve-options"><button type="button" data-choice="yes">ΑΠΟΔΟΧΗ ΟΛΩΝ</button><button type="button" data-choice="no">ΑΠΟΡΡΙΨΗ ΟΛΩΝ</button></div>
 <button type="button" class="ve-settings" aria-expanded="false" aria-controls="ve-details">ΡΥΘΜΙΣΕΙΣ ↗</button>
-<div id="ve-details" hidden><p>Η μόνη προαιρετική λειτουργία είναι τα στατιστικά. Με συναίνεση στέλνουμε σελίδα, πηγή επισκεψιμότητας, στοιχεία συσκευής και ενέργειες όπως πρόοδο ανάγνωσης και θέασης. Η υπηρεσία επεξεργάζεται προσωρινά τη διεύθυνση IP. Η επιλογή μένει στη συσκευή για 90 ημέρες. Αλλάζει από το υποσέλιδο.</p><a href="/privacy/#statistics">Απόρρητο και cookies ↗</a></div>`;
+<div id="ve-details" hidden><p>Η μόνη προαιρετική λειτουργία είναι τα στατιστικά. Με συναίνεση στέλνουμε σελίδα, πηγή επισκεψιμότητας, στοιχεία συσκευής και ενέργειες όπως πρόοδο ανάγνωσης και θέασης. Η υπηρεσία επεξεργάζεται προσωρινά τη διεύθυνση IP. Η επιλογή μένει στη συσκευή για 90 ημέρες. Η επιλογή αλλάζει από τη σελίδα απορρήτου, που θα βρείτε επίσης στην Επικοινωνία.</p><a href="/privacy/#statistics">Απόρρητο και cookies ↗</a></div>`;
 document.body.append(box);
 const settings=box.querySelector('.ve-settings'),details=box.querySelector('#ve-details');
 function expand(on){settings.setAttribute('aria-expanded',String(on));details.hidden=!on}
 settings.onclick=()=>expand(details.hidden);
-control.onclick=()=>{box.hidden=false;expand(true);box.querySelector('button').focus({preventScroll:true})};
-const manage=document.querySelector('#ve-manage');
-if(manage){const btn=control.cloneNode(true);btn.onclick=control.onclick;manage.append(btn)}
+if(control)control.onclick=()=>{box.hidden=false;expand(true);box.querySelector('button').focus({preventScroll:true})};
 let choice=null,active=false,stop=()=>{},expiry=0;
 function makeChoice(value,since=Date.now()){
  return {value,since,until:since+age}
@@ -52,9 +52,9 @@ box.addEventListener('click',e=>{
  const value=e.target.dataset.choice;if(!value)return;
  const item=makeChoice(value);
  try{localStorage.setItem(key,JSON.stringify(item))}catch{}
- update(item);expand(false);control.focus({preventScroll:true})
+ update(item);expand(false);control?.focus({preventScroll:true})
 });
-box.onkeydown=e=>{if(e.key==='Escape'){box.hidden=true;control.focus({preventScroll:true})}};
+box.onkeydown=e=>{if(e.key==='Escape'){box.hidden=true;control?.focus({preventScroll:true})}};
 window.addEventListener('storage',e=>{if(!e.key||e.key===key)update(read())});
 window.addEventListener('pageshow',e=>{if(e.persisted)update(read())});
 function start(){
