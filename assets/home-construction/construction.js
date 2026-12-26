@@ -3,7 +3,7 @@ const base="https://vangelisevangeliou.site", artworks=window.ART.art.filter(x=>
 const q=s=>document.querySelector(s), stage=q("#space"), body=q("#art-body"), anchor=q("#artwork"), caption=q("#work-caption"), workLink=q("#work-link"), menu=q("#index"), menuBtn=q("#coordinates");
 const links=[["ΒΙΒΛΙΑ","BOOKS","/books/"],["ΦΩΤΟΓΡΑΦΙΑ","PHOTOGRAPHY","/photography/"],["ΚΙΝΗΜΑΤΟΓΡΑΦΟΣ","CINEMA","/cinema/"],["ΣΗΜΕΙΩΜΑΤΑΡΙΟ","NOTEBOOK","/simiomatario/"],["ΣΥΝΕΝΤΕΥΞΕΙΣ","INTERVIEWS","/interviews/"],["ΕΡΓΑΣΤΗΡΙΑ","WORKSHOPS","/workshops/"],["ΒΙΟΓΡΑΦΙΚΟ","BIOGRAPHY","/biography/"],["ΕΠΙΚΟΙΝΩΝΙΑ","CONTACT","/contact/"]];
 function menuLink(gr,en,url){const a=document.createElement("a");a.href=base+url;a.textContent=gr;const span=document.createElement("span");span.lang="en";span.textContent=en;a.append(span);return a}
-if(!q("#categories").children.length)links.forEach(x=>q("#categories").append(menuLink(...x)));if(!q("#allworks").children.length)artworks.forEach(x=>q("#allworks").append(menuLink(x[1],x[2],x[3])));
+if(!q("#categories").children.length)links.forEach(x=>q("#categories").append(menuLink(...x)));
 const NS="http://www.w3.org/2000/svg";
 function svg(name,attrs={},parent){const e=document.createElementNS(NS,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(parent)parent.append(e);return e}
 const ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}, clamp=t=>Math.max(0,Math.min(1,t));
@@ -119,6 +119,6 @@ reduced.addEventListener("change",()=>{elapsed=0;last=null;render()});document.a
 window.addHomeArtwork=item=>{
  if(!item||!item[1]||item[3]==="/contact/"||artworks.some(x=>x[3]===item[3]))return false;
  artworks.push(item);bag.splice(Math.floor(Math.random()*(bag.length+1)),0,item);
- q("#allworks").append(menuLink(item[1],item[2],item[3]));return true;
+ return true;
 };
 next();requestAnimationFrame(tick);
