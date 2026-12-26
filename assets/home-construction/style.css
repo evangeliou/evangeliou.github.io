@@ -73,3 +73,6 @@ header,footer,#space{min-width:0;width:100%}
 
 /* Respect the existing site-wide design credit and preserve navigation without JavaScript. */
 .fallback-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 0}.fallback-nav a{font-weight:800}.fallback-nav span{display:block;font-weight:100}.fallback-nav a:hover{background:#FFF44F}body:has(noscript .fallback-nav) #world:has(noscript .fallback-nav){min-height:420px}
+
+/* Coordinates: explicit bilingual index label. */
+#coordinates .index-label{display:block;font-size:clamp(10px,.87vw,13px);line-height:1.15;font-weight:400;letter-spacing:.045em;white-space:nowrap;margin-top:3px}#coordinates .index-label b{font-weight:inherit}@media(max-width:699px){#coordinates .index-label{font-size:clamp(9px,2.4vw,11px);letter-spacing:.025em;margin-top:2px}}
