@@ -1,0 +1,68 @@
+.cover-building .cover-floor{animation:cover-drift 6.8s ease-in-out infinite;animation-delay:var(--delay)}
+.cover-building .cover-accent{animation:cover-colors 9s ease-in-out infinite}
+@keyframes cover-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-5px)}}
+@keyframes cover-colors{0%,100%{fill:#addbce}33.333%{fill:#c9b5ed}66.666%{fill:#a9d8f4}}
+@media(prefers-reduced-motion:reduce){.cover-building .cover-floor,.cover-building .cover-accent{animation:none}}
+.dog-project .dog{color:#111}
+.dog-project .dog path{animation:dog-drift 6s ease-in-out infinite;animation-delay:var(--d);transition:fill .35s}
+.dog-project:hover .dog path:first-child,.dog-project:focus-visible .dog path:first-child{fill:#ffea00}
+@keyframes dog-drift{50%{transform:translate(1px,-5px)}}
+@media(prefers-reduced-motion:reduce){.dog-project .dog path{animation:none}}
+.omega-letter{transform-origin:50% 50%;animation:omega-breathe 6s ease-in-out infinite}
+.omega-dot{animation:omega-escape 5s ease-in-out infinite}
+@keyframes omega-breathe{50%{transform:scale(1.025)}}
+@keyframes omega-escape{50%{transform:translate(12px,-3px)}}
+@media(prefers-reduced-motion:reduce){.omega-letter,.omega-dot{animation:none}}
+.vice-drop{animation:vice-drip 5s ease-in infinite}
+@keyframes vice-drip{0%,15%{transform:translateY(0);opacity:0}25%{opacity:1}75%{transform:translateY(175px);opacity:1}85%,100%{transform:translateY(210px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.vice-drop{animation:none}}
+.anefeli-waves{animation:ear-wave 3.8s ease-in-out infinite}
+@keyframes ear-wave{0%,100%{opacity:.35}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anefeli-waves{animation:none}}
+.irini-cloud{transform-origin:83px 55px;animation:irini-cloud-drift 9s ease-in-out infinite}
+@keyframes irini-cloud-drift{0%,100%{transform:translate(-5px,5px) scale(.91,1)}50%{transform:translate(16px,13px) scale(1.05,.94)}}
+@media(prefers-reduced-motion:reduce){.irini-cloud{animation:none}}
+.dog-vertebra{transform-box:fill-box;transform-origin:center;animation:vertebra-wave 3.8s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes vertebra-wave{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px) rotate(2deg)}}
+.dog-head-original{animation:dog-short-circuit 11s steps(1,end) infinite}
+@keyframes dog-short-circuit{0%,76%,80%,84%,100%{fill:#111}78%,82%,86%{fill:#ffe500}88%{fill:#111}}
+@media(prefers-reduced-motion:reduce){.dog-vertebra,.dog-head-original{animation:none}}
+.omega-cover-turn{transform-origin:150px 160px;animation:omega-cover-rotate 8s ease-in-out infinite}
+@keyframes omega-cover-rotate{0%,20%,100%{transform:rotate(0deg)}45%,70%{transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.omega-cover-turn{animation:none}}
+.chios-piece{animation:chios-fragment 8s ease-in-out infinite;transform-origin:495px 840px}
+.chios-a{--dx:-25px;--dy:-25px;--rot:-5deg}
+.chios-b{--dx:25px;--dy:0px;--rot:4deg}
+.chios-c{--dx:-15px;--dy:28px;--rot:-4deg}
+@keyframes chios-fragment{0%,22%,85%,100%{transform:translate(0,0) rotate(0)}45%,62%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
+@media(prefers-reduced-motion:reduce){.chios-piece{animation:none}}
+.vice-door-panel{transform-origin:64px 150px;animation:vice-door-open 9s ease-in-out infinite}
+@keyframes vice-door-open{0%,18%,90%,100%{transform:scaleX(1) skewY(0deg)}45%,65%{transform:scaleX(.18) skewY(-12deg)}}
+@media(prefers-reduced-motion:reduce){.vice-door-panel{animation:none}}
+.notebook-ink{transform-origin:276px 370px;animation:notebook-spread 12s ease-in-out infinite}
+.notebook-negative{opacity:0;animation:notebook-reveal 12s linear infinite}
+@keyframes notebook-spread{0%,15%,100%{transform:scale(0)}40%,65%{transform:scale(1600)}90%{transform:scale(0)}}
+@keyframes notebook-reveal{0%,40%,65%,100%{opacity:0}45%,60%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.notebook-ink,.notebook-negative{animation:none}.notebook-ink{display:none}}
+.notebook-writing{animation:notebook-writing-flow 5.8s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes notebook-writing-flow{0%,100%{transform:translateX(0);opacity:1}40%{transform:translateX(var(--shift));opacity:.3}65%{transform:translateX(calc(var(--shift)*-.6));opacity:.95}}
+@media(prefers-reduced-motion:reduce){.notebook-writing{animation:none}}
+.notebook-highlight path{animation:notebook-yellow 7s ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes notebook-yellow{0%,20%,80%,100%{stroke:#fff}40%,60%{stroke:#FFF44F}}
+@media(prefers-reduced-motion:reduce){.notebook-highlight path{animation:none}}
+.expose{animation:develop 12s linear infinite}
+@keyframes develop{0%,6%,94%,100%{transform:translateY(0)}46%,54%{transform:translateY(532px)}}
+.beam{animation-name:develop,light}
+@keyframes light{0%,5%,47%,53%,95%,100%{opacity:0}7%,45%,55%,93%{opacity:1}}
+button[aria-pressed=true] .expose{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce),print{.expose{animation:none;transform:translateY(266px)}.hero button{cursor:default}}
+.elc-project .upper-floors{animation:elcSubmerge 11s cubic-bezier(.45,.08,.23,1) infinite}.elc-project .ground-floor{animation:elcRise 11s cubic-bezier(.45,.08,.23,1) infinite}@keyframes elcSubmerge{0%,13%,100%{transform:translateY(0)}48%,74%{transform:translateY(286px)}}@keyframes elcRise{0%,13%,100%{transform:translateY(0)}48%,74%{transform:translateY(-28px)}}@media(prefers-reduced-motion:reduce){.elc-project .upper-floors,.elc-project .ground-floor{animation:none}}
+.contact-punctuation .punctuation-traveller{animation:contact-punctuation-travel 6.4s cubic-bezier(.45,.02,.4,1) infinite;transform:translateX(42px)}
+.contact-punctuation .punctuation-tail{transform-origin:0 3px;animation:contact-punctuation-morph 6.4s ease-in-out infinite}
+@keyframes contact-punctuation-travel{0%,9%{transform:translateX(-20px);opacity:0}18%{transform:translateX(4px);opacity:1}64%{transform:translateX(66px);opacity:1}78%{transform:translateX(76px);opacity:1}90%,100%{transform:translateX(106px);opacity:0}}
+@keyframes contact-punctuation-morph{0%,48%{transform:scale(0);opacity:0}68%,90%{transform:scale(1);opacity:1}100%{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.contact-punctuation .punctuation-traveller{animation:none;transform:translateX(42px);opacity:1}.contact-punctuation .punctuation-tail{animation:none;transform:scale(1);opacity:1}}
+
+
+.float{animation:drift 5s ease-in-out infinite}
+@keyframes drift{50%{transform:translateY(-8px)}}
