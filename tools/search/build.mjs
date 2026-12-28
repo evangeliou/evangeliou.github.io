@@ -3,8 +3,9 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {load} from 'cheerio';
 import * as pagefind from 'pagefind';
-const [site,chi,output]=process.argv.slice(2);
-if(!site||!chi||!output)throw Error('Usage: node build.mjs SITE CHIOGRAPHY OUTPUT');
+const [site,output]=process.argv.slice(2);
+if(!site||!output)throw Error('Usage: node build.mjs SITE OUTPUT');
+const chi=path.join(site,'chiography.project');
 const origin='https://vangelisevangeliou.site';
 const excluded=new Set(['/','/privacy/','/contact/','/books/','/cinema/','/photography/','/interviews/','/workshops/','/simiomatario/']);
 const clean=s=>String(s||'').replace(/\s+/g,' ').trim();
@@ -60,7 +61,7 @@ let count=0;
 try{
  for(const url of [...urls].sort()){
   if(excluded.has(url))continue;
-  const source=url==='/chiography.project/'?path.join(chi,'index.html'):path.join(site,url.replace(/^\/+/,''),url.endsWith('/')?'index.html':'');
+  const source=path.join(site,url.replace(/^\/+/,''),url.endsWith('/')?'index.html':'');
   let raw;try{raw=await fs.readFile(source,'utf8')}catch(e){if(e.code==='ENOENT')throw Error('Published URL missing from source: '+url);throw e}
   const $=load(raw);
   if(($('meta[name=robots]').attr('content')||'').includes('noindex'))continue;

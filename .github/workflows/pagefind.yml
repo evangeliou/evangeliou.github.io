@@ -5,10 +5,9 @@ on:
     paths:
       - '**/*.html'
       - 'sitemap.xml'
+      - 'chiography.project/photos.json'
       - 'tools/search/**'
       - '.github/workflows/pagefind.yml'
-  schedule:
-    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,24 +28,17 @@ jobs:
         with:
           ref: main
           path: site
-      - name: Checkout public CHIography source
-        uses: actions/checkout@v4
-        with:
-          repository: evangeliou/chiography.project
-          ref: main
-          path: chiography
-          persist-credentials: false
       - name: Set up Node
         uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Install pinned indexer
         run: npm ci --ignore-scripts --prefix site/tools/search --no-audit --no-fund
-      - name: Rebuild index from both sources
+      - name: Rebuild index from unified site
         shell: bash
         run: |
           set -euo pipefail
-          node site/tools/search/build.mjs site chiography "$RUNNER_TEMP/pagefind"
+          node site/tools/search/build.mjs site "$RUNNER_TEMP/pagefind"
           node site/tools/search/check.mjs "$RUNNER_TEMP/pagefind"
           rm -rf site/pagefind
           mv "$RUNNER_TEMP/pagefind" site/pagefind
