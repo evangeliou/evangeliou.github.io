@@ -54,10 +54,12 @@ body main .ve-share-status.ve-share-sr{position:absolute;width:1px;height:1px;ov
 
 
 /* Search launcher and native modal; scoped to avoid altering existing galleries or menus. */
-body button#ve-search-launch{appearance:none;box-sizing:border-box;display:inline-grid;place-items:center;position:static;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;margin:0;padding:0;border:1px solid currentColor;border-radius:0;background:#fff;color:#111;box-shadow:none;transform:none;cursor:pointer;pointer-events:auto;font:400 16px/1 Roboto,Arial,sans-serif}
-body button#ve-search-launch svg{width:24px;height:24px;display:block;pointer-events:none}
+body button#ve-search-launch{appearance:none;box-sizing:border-box;display:inline-grid;place-items:center;position:static;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:#111;box-shadow:none;transform:none;cursor:pointer;pointer-events:auto;font:400 16px/1 Roboto,Arial,sans-serif;position:relative;isolation:isolate}
+body button#ve-search-launch::before{content:'';position:absolute;inset:11px;box-sizing:border-box;border:1px solid currentColor;background:#fff;pointer-events:none;z-index:-1}
+body button#ve-search-launch svg{width:12px;height:12px;display:block;pointer-events:none}
 body button#ve-search-launch.ve-search-home{margin-left:auto}
-body button#ve-search-launch:is(:hover,:focus-visible){background:#FFF44F;color:#111}
+body button#ve-search-launch:is(:hover,:focus-visible){background:transparent;color:#111}
+body button#ve-search-launch:is(:hover,:focus-visible)::before{background:#FFF44F}
 body button#ve-search-launch:focus-visible,body #ve-search-dialog :is(button,input,select,a):focus-visible{outline:2px solid #111;outline-offset:3px}
 body .ve-search-nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:8px}
 body .ve-search-nav-wrap > a{margin-right:auto;min-width:0}
