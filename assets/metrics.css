@@ -13,3 +13,18 @@ body .ve-notice button.ve-settings{font-weight:400;margin:6px 0 -7px}
 body #ve-details a{font:500 14px Roboto,Arial,sans-serif!important;color:#111;text-decoration:underline}
 @media(max-width:480px){body aside.ve-notice{inset:auto auto 9px 9px;padding:15px;width:calc(100vw - 18px);font-size:14px}body .ve-notice .ve-options button{font-size:11px}}
 @media print{body .ve-notice,body footer button.ve-control{display:none!important}}
+
+/* Shared Back to Top control */
+body > button#ve-back-to-top{
+  appearance:none;box-sizing:border-box;position:fixed;inset:auto max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px),var(--ve-top-offset,0px)) auto;
+  z-index:2147483599;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;
+  margin:0;padding:0;border:1px solid #000;border-radius:0;background:#FFF44F;color:#000;box-shadow:none;
+  font:700 24px/1 Arial,sans-serif;letter-spacing:normal;text-transform:none;text-indent:0;text-decoration:none;transform:none;
+  cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 0s linear 180ms;
+}
+body > button#ve-back-to-top.ve-top-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 180ms ease,visibility 0s}
+body > button#ve-back-to-top:is(:hover,:active,:focus-visible){background:#FFF44F;color:#000;transform:none}
+body > button#ve-back-to-top:focus-visible{outline:2px solid #000;outline-offset:3px}
+body > button#ve-back-to-top svg{display:block;width:24px;height:24px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){body > button#ve-back-to-top,body > button#ve-back-to-top.ve-top-visible{transition:none}}
+@media print{body > button#ve-back-to-top{display:none!important}}
