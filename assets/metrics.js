@@ -152,3 +152,56 @@ function start(){
 }
 update(read());
 })();
+
+/* Shared Back to Top control; independent of analytics consent. */
+(()=>{
+ 'use strict';
+ if(document.getElementById('ve-back-to-top'))return;
+ const button=document.createElement('button');
+ button.id='ve-back-to-top';button.type='button';button.tabIndex=-1;
+ button.setAttribute('aria-hidden','true');
+ button.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+ const root=document.documentElement;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const notice=document.querySelector('aside.ve-notice');
+ let shown=false,scheduled=false,offset=0;
+ function label(){
+  const title=root.lang.toLowerCase().startsWith('en')?'Back to top':'Επιστροφή στην κορυφή';
+  button.setAttribute('aria-label',title);button.title=title;
+ }
+ label();document.body.append(button);
+ function update(){
+  scheduled=false;
+  let nextOffset=0;
+  if(notice&&!notice.hidden){
+   const b=notice.getBoundingClientRect(),r=button.getBoundingClientRect();
+   if(b.right>r.left&&b.left<r.right&&b.height>0)nextOffset=Math.max(0,Math.ceil(window.innerHeight-b.top+12));
+  }
+  if(nextOffset!==offset){offset=nextOffset;button.style.setProperty('--ve-top-offset',offset+'px')}
+  const visible=window.scrollY>600&&offset+44+16<window.innerHeight;
+  if(visible===shown)return;
+  shown=visible;button.classList.toggle('ve-top-visible',visible);
+  button.tabIndex=visible?0:-1;
+  button.setAttribute('aria-hidden',String(!visible));
+  if(!visible&&document.activeElement===button)button.blur();
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(update)}}
+ button.addEventListener('click',()=>{
+  if(document.activeElement===button){
+   const target=document.body,had=target.hasAttribute('tabindex');
+   if(!had)target.setAttribute('tabindex','-1');
+   target.focus({preventScroll:true});
+   if(!had)target.removeAttribute('tabindex');
+  }
+  window.scrollTo({top:0,left:0,behavior:reduced.matches?'instant':'smooth'});
+ });
+ window.addEventListener('scroll',schedule,{passive:true});
+ window.addEventListener('resize',schedule,{passive:true});
+ window.addEventListener('pageshow',schedule);
+ new MutationObserver(label).observe(root,{attributes:true,attributeFilter:['lang']});
+ if(notice){
+  new MutationObserver(schedule).observe(notice,{attributes:true,attributeFilter:['hidden']});
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(notice);
+ }
+ update();
+})();
