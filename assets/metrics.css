@@ -28,3 +28,26 @@ body > button#ve-back-to-top:focus-visible{outline:2px solid #000;outline-offset
 body > button#ve-back-to-top svg{display:block;width:24px;height:24px;pointer-events:none}
 @media(prefers-reduced-motion:reduce){body > button#ve-back-to-top,body > button#ve-back-to-top.ve-top-visible{transition:none}}
 @media print{body > button#ve-back-to-top{display:none!important}}
+
+
+/* Unified article sharing */
+body main .ve-share-bar{box-sizing:border-box;display:block;width:100%;margin:22px 0;padding:0;text-align:left;font:400 12px/1.5 Roboto,Arial,sans-serif;letter-spacing:normal;color:inherit;grid-column:1/-1}
+body main .ve-share-bar.ve-share-bottom{margin:28px 0 32px}
+body main .ve-share-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+body main .ve-share-bar .ve-share-action,
+body main .ve-share-bar .ve-share-link{appearance:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;position:static;width:auto;min-width:0;max-width:100%;height:auto;min-height:44px;margin:0;padding:9px 13px;background:#fff;color:#000;border:1px solid #000;border-radius:0;text-align:center;text-decoration:none;text-transform:none;font:800 12px/1.3 Roboto,Arial,sans-serif;letter-spacing:.025em;cursor:pointer;transform:none;white-space:normal}
+body main .ve-share-bar .ve-share-action:is(:hover,:focus-visible,:active),body main .ve-share-bar .ve-share-link:is(:hover,:focus-visible,:active){background:#FFF44F;color:#000}
+body main .ve-share-bar .ve-share-action:focus-visible,body main .ve-share-bar .ve-share-link:focus-visible{outline:2px solid #000;outline-offset:3px}
+body main .ve-share-bar .ve-share-action svg{width:16px;height:16px;flex:none;display:block}
+body main .ve-share-panel{margin-top:8px;padding:12px;border:1px solid currentColor;max-width:540px;box-sizing:border-box;background:#fff;color:#000}
+body main .ve-share-panel-links{display:flex;flex-wrap:wrap;gap:7px}
+body main .ve-share-bar [hidden],body .ve-share-old[hidden]{display:none!important}
+body main .ve-share-status{display:block;font:400 12px/1.5 Roboto,Arial,sans-serif;overflow-wrap:anywhere}
+body main .ve-share-status:not(:empty){margin-top:6px}
+body main .ve-share-manual{box-sizing:border-box;width:100%;max-width:540px;margin-top:8px;padding:10px;border:1px solid #000;background:#fff;color:#000;font:400 13px Roboto,Arial,sans-serif}
+body main .ve-share-panel .ve-share-story{margin:10px 0 0;padding:0;border:0}
+body main .ve-share-panel .ve-share-story > summary,body main .ve-share-panel .ve-share-story > .share-options > :not([data-share="story"]){display:none!important}
+@media(max-width:420px){body main .ve-share-bar .ve-share-action{padding:9px 10px;font-size:11px}}
+@media print{body main .ve-share-bar{display:none!important}}
+
+body main .ve-share-status.ve-share-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0;padding:0;border:0}
