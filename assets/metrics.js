@@ -205,3 +205,105 @@ update(read());
  }
  update();
 })();
+
+
+/* Share and copy for every article and the CHIography Project. */
+(()=>{
+ 'use strict';
+ const main=document.querySelector('main'),heading=main?.querySelector('h1'),footer=document.querySelector('footer');
+ const isArticle=document.querySelector('meta[property="og:type"]')?.content==='article';
+ const isChi=/^\/chiography\.project\/(?:index\.html)?$/.test(location.pathname);
+ if(!main||!heading||(!isArticle&&!isChi)||main.querySelector('.ve-share-bar'))return;
+ const root=document.documentElement;
+ const canonical=document.querySelector('link[rel="canonical"]')?.href;
+ const url=canonical||location.origin+location.pathname.replace(/index\.html$/,'');
+ const story=Array.from(main.querySelectorAll('details.text-share'));
+ const old=Array.from(main.querySelectorAll('div.share')).filter(el=>el.querySelector('#copy,#share'));
+ const words={
+  el:{group:'Κοινοποίηση άρθρου',share:'ΚΟΙΝΟΠΟΙΗΣΗ',copy:'ΑΝΤΙΓΡΑΦΗ ΣΥΝΔΕΣΜΟΥ',copied:'ΑΝΤΙΓΡΑΦΗΚΕ ✓',manual:'Επιλέξτε και αντιγράψτε τον σύνδεσμο.',email:'EMAIL',close:'Κλείσιμο επιλογών κοινοποίησης'},
+  en:{group:'Share article',share:'SHARE',copy:'COPY LINK',copied:'COPIED ✓',manual:'Select and copy the link.',email:'EMAIL',close:'Close sharing options'}
+ };
+ const language=()=>root.lang.toLowerCase().startsWith('en')?'en':'el';
+ const shareIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3M9 14l6 3"/></svg>';
+ const copyIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>';
+ const groups=[];
+ function make(position){
+  const bar=document.createElement('div');bar.className='ve-share-bar ve-share-'+position;
+  bar.setAttribute('role','group');
+  const actions=document.createElement('div');actions.className='ve-share-actions';
+  const panel=document.createElement('div');panel.className='ve-share-panel';panel.id='ve-share-panel-'+position;panel.hidden=true;
+  const links=document.createElement('div');links.className='ve-share-panel-links';panel.append(links);
+  const status=document.createElement('output');status.className='ve-share-status';status.setAttribute('aria-live','polite');
+  const manual=document.createElement('input');manual.type='url';manual.className='ve-share-manual';manual.readOnly=true;manual.value=url;manual.hidden=true;manual.setAttribute('aria-label','URL');
+  const share=document.createElement('button'),copy=document.createElement('button');
+  for(const [b,key,icon] of [[share,'native',shareIcon],[copy,'copy',copyIcon]]){
+   b.type='button';b.className='ve-share-action';b.dataset.share=key;b.innerHTML=icon+'<span></span>';actions.append(b);
+  }
+  share.setAttribute('aria-controls',panel.id);share.setAttribute('aria-expanded','false');
+  bar.append(actions,panel,status,manual);
+  let timer=0,wasCopied=false;
+  function title(){return heading.innerText.trim().replace(/\s+/g,' ')||document.title}
+  const linkDefs=[
+   ['FACEBOOK',()=> 'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)],
+   ['WHATSAPP',()=> 'https://wa.me/?text='+encodeURIComponent(title()+' '+url)],
+   ['TELEGRAM',()=> 'https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title())],
+   ['X',()=> 'https://twitter.com/intent/tweet?url='+encodeURIComponent(url)+'&text='+encodeURIComponent(title())],
+   ['EMAIL',()=> 'mailto:?subject='+encodeURIComponent(title())+'&body='+encodeURIComponent(title()+'\n'+url)]
+  ];
+  for(const [name,href] of linkDefs){
+   const a=document.createElement('a');a.className='ve-share-link';a.textContent=name;a.dataset.share=name.toLowerCase();a.href=href();
+   if(name!=='EMAIL'){a.target='_blank';a.rel='noopener noreferrer'}
+   links.append(a);
+  }
+  function labels(){
+   const w=words[language()];bar.setAttribute('aria-label',w.group);share.querySelector('span').textContent=w.share;copy.querySelector('span').textContent=wasCopied?w.copied:w.copy;
+   if(!manual.hidden)status.textContent=w.manual;
+   Array.from(links.children).forEach((a,i)=>a.href=linkDefs[i][1]());
+  }
+  function close(){panel.hidden=true;share.setAttribute('aria-expanded','false')}
+  function open(){groups.forEach(g=>{if(g.bar!==bar)g.close()});labels();panel.hidden=false;share.setAttribute('aria-expanded','true')}
+  share.addEventListener('click',async()=>{
+   if(!panel.hidden){close();return}
+   if(typeof navigator.share==='function'){
+    try{const data={title:title(),url};if(!navigator.canShare||navigator.canShare(data)){await navigator.share(data);return}}
+    catch(e){if(e.name==='AbortError')return}
+   }
+   open();
+  });
+  copy.addEventListener('click',async()=>{
+   let ok=false;
+   try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);ok=true}}catch{}
+   if(!ok){
+    manual.hidden=false;manual.focus();manual.select();
+    try{ok=document.execCommand('copy')}catch{}
+   }
+   clearTimeout(timer);
+   if(ok){manual.hidden=true;copy.focus({preventScroll:true});wasCopied=true;labels();status.classList.add('ve-share-sr');status.textContent=words[language()].copied;timer=setTimeout(()=>{wasCopied=false;labels();status.textContent=''},2200)}
+   else{wasCopied=false;status.classList.remove('ve-share-sr');manual.hidden=false;manual.focus();manual.select();labels()}
+  });
+  bar.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();share.focus()}});
+  document.addEventListener('click',e=>{if(!bar.contains(e.target))close()});
+  const group={bar,close,labels};groups.push(group);labels();return group;
+ }
+ const hero=heading.closest('.hero');
+ const nearTitle=story[0]||null;
+ // Insert immediately after the title block, without changing its layout.
+ const top=make('top');
+ if(nearTitle)nearTitle.before(top.bar);
+ else if(isChi&&hero?.querySelector('.meta'))hero.querySelector('.meta').after(top.bar);
+ else if(hero)hero.after(top.bar);
+ else{
+  let anchor=heading;
+  while(anchor.nextElementSibling?.matches('.subtitle,.meta,.byline,.category'))anchor=anchor.nextElementSibling;
+  anchor.after(top.bar);
+ }
+ const bottom=make('bottom');
+ if(footer&&main.contains(footer))footer.before(bottom.bar);else main.append(bottom.bar);
+ // The original controls remain in the DOM for existing page scripts.
+ old.forEach(el=>{el.classList.add('ve-share-old');el.hidden=true});
+ story.forEach((el,i)=>{
+  const panel=(i===0?top:bottom).bar.querySelector('.ve-share-panel');
+  el.classList.add('ve-share-story');el.open=true;panel.append(el);
+ });
+ new MutationObserver(()=>groups.forEach(g=>g.labels())).observe(root,{attributes:true,attributeFilter:['lang']});
+})();
