@@ -3,7 +3,7 @@
 @keyframes cover-drift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.5px,-5px)}}
 @keyframes cover-colors{0%,100%{fill:#addbce}33.333%{fill:#c9b5ed}66.666%{fill:#a9d8f4}}
 @media(prefers-reduced-motion:reduce){.cover-building .cover-floor,.cover-building .cover-accent{animation:none}}
-.dog-project .dog{color:#111}
+.dog-project .dog{color:var(--ve-c-111,#111)}
 .dog-project .dog path{animation:dog-drift 6s ease-in-out infinite;animation-delay:var(--d);transition:fill .35s}
 .dog-project:hover .dog path:first-child,.dog-project:focus-visible .dog path:first-child{fill:#ffea00}
 @keyframes dog-drift{50%{transform:translate(1px,-5px)}}
@@ -25,7 +25,7 @@
 .dog-vertebra{transform-box:fill-box;transform-origin:center;animation:vertebra-wave 3.8s ease-in-out infinite;animation-delay:var(--delay)}
 @keyframes vertebra-wave{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px) rotate(2deg)}}
 .dog-head-original{animation:dog-short-circuit 11s steps(1,end) infinite}
-@keyframes dog-short-circuit{0%,76%,80%,84%,100%{fill:#111}78%,82%,86%{fill:#ffe500}88%{fill:#111}}
+@keyframes dog-short-circuit{0%,76%,80%,84%,100%{fill:var(--ve-c-111,#111)}78%,82%,86%{fill:#ffe500}88%{fill:var(--ve-c-111,#111)}}
 @media(prefers-reduced-motion:reduce){.dog-vertebra,.dog-head-original{animation:none}}
 .omega-cover-turn{transform-origin:150px 160px;animation:omega-cover-rotate 8s ease-in-out infinite}
 @keyframes omega-cover-rotate{0%,20%,100%{transform:rotate(0deg)}45%,70%{transform:rotate(180deg)}}
@@ -48,7 +48,7 @@
 @keyframes notebook-writing-flow{0%,100%{transform:translateX(0);opacity:1}40%{transform:translateX(var(--shift));opacity:.3}65%{transform:translateX(calc(var(--shift)*-.6));opacity:.95}}
 @media(prefers-reduced-motion:reduce){.notebook-writing{animation:none}}
 .notebook-highlight path{animation:notebook-yellow 7s ease-in-out infinite;animation-delay:var(--delay)}
-@keyframes notebook-yellow{0%,20%,80%,100%{stroke:#fff}40%,60%{stroke:#FFF44F}}
+@keyframes notebook-yellow{0%,20%,80%,100%{stroke:var(--ve-c-fff,#fff)}40%,60%{stroke:#FFF44F}}
 @media(prefers-reduced-motion:reduce){.notebook-highlight path{animation:none}}
 .expose{animation:develop 12s linear infinite}
 @keyframes develop{0%,6%,94%,100%{transform:translateY(0)}46%,54%{transform:translateY(532px)}}

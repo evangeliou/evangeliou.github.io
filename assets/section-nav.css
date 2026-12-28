@@ -20,7 +20,7 @@ nav.ve-section-nav > a {
   padding:6px 0;
 }
 nav.ve-section-nav > a:last-child {margin-left:auto;text-align:right}
-nav.ve-section-nav > a:is(:hover,:focus-visible) {background:#fff44f;color:#111}
+nav.ve-section-nav > a:is(:hover,:focus-visible) {background:#fff44f;color:var(--ve-c-111,#111)}
 header.ve-detail {flex-wrap:wrap;row-gap:12px}
 header.ve-detail > .order {margin-left:auto}
 header.ve-detail > .ve-language {margin-left:auto}

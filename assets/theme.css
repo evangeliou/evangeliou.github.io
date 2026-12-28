@@ -1,0 +1,232 @@
+/* A second edition: neutral palette only; photography and video are not filtered. */
+html[data-ve-theme="night"] {
+ color-scheme:dark;
+ background-color:#080808;
+ color:#f5f5f5;
+ --ve-c-111:#f5f5f5;
+ --ve-c-white:#080808;
+ --ve-c-555:#a7a7a7;
+ --ve-c-ddd:#282828;
+ --ve-c-fff:#080808;
+ --ve-c-black:#f5f5f5;
+ --ve-c-757575:#898989;
+ --ve-c-0001:#f5f5f511;
+ --ve-c-ffffffb5:#080808b5;
+ --ve-c-9e9e9e:#636363;
+ --ve-c-000:#f5f5f5;
+ --ve-c-777:#878787;
+ --ve-c-bbb:#484848;
+ --ve-c-171717:#f5f5f5;
+ --ve-c-666:#979797;
+ --ve-c-ccc:#383838;
+ --ve-c-151515:#f5f5f5;
+ --ve-c-eee:#181818;
+ --ve-c-aaa:#585858;
+ --ve-c-fafafa:#080808;
+ --ve-c-444:#b7b7b7;
+ --ve-glass-p97:rgba(8,8,8,.97);
+}
+html[data-ve-theme="night"] body {background-color:#080808;color:#f5f5f5}
+html[data-ve-theme="night"] ::selection {background:#FFF44F;color:#111}
+html[data-ve-theme="night"]:has(.front .mast) {--mint:#101010;--sky:#181818;--lilac:#202020}
+html[data-ve-theme="night"] .swatches [data-tone=mint],html[data-ve-theme="night"] .swatches [data-tone=mint] span {--tone:#d7f6e8}
+html[data-ve-theme="night"] .swatches [data-tone=sky],html[data-ve-theme="night"] .swatches [data-tone=sky] span {--tone:#c4effa}
+html[data-ve-theme="night"] .swatches [data-tone=lilac],html[data-ve-theme="night"] .swatches [data-tone=lilac] span {--tone:#e8dff7}
+html[data-ve-theme="night"] :where(svg [fill="#111" i],svg[fill="#111" i]){fill:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [stroke="#111" i],svg[stroke="#111" i]){stroke:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [fill="#fff" i],svg[fill="#fff" i]){fill:#080808}
+html[data-ve-theme="night"] :where(svg [stroke="#fff" i],svg[stroke="#fff" i]){stroke:#080808}
+html[data-ve-theme="night"] :where(svg [fill="#777" i],svg[fill="#777" i]){fill:#878787}
+html[data-ve-theme="night"] :where(svg [stroke="#777" i],svg[stroke="#777" i]){stroke:#878787}
+html[data-ve-theme="night"] :where(svg [fill="white" i],svg[fill="white" i]){fill:#080808}
+html[data-ve-theme="night"] :where(svg [stroke="white" i],svg[stroke="white" i]){stroke:#080808}
+html[data-ve-theme="night"] :where(svg [fill="black" i],svg[fill="black" i]){fill:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [stroke="black" i],svg[stroke="black" i]){stroke:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [fill="#aaa" i],svg[fill="#aaa" i]){fill:#585858}
+html[data-ve-theme="night"] :where(svg [stroke="#aaa" i],svg[stroke="#aaa" i]){stroke:#585858}
+html[data-ve-theme="night"] :where(svg [fill="#eee" i],svg[fill="#eee" i]){fill:#181818}
+html[data-ve-theme="night"] :where(svg [stroke="#eee" i],svg[stroke="#eee" i]){stroke:#181818}
+html[data-ve-theme="night"] :where(svg [fill="#555" i],svg[fill="#555" i]){fill:#a7a7a7}
+html[data-ve-theme="night"] :where(svg [stroke="#555" i],svg[stroke="#555" i]){stroke:#a7a7a7}
+html[data-ve-theme="night"] :where(svg [fill="#000" i],svg[fill="#000" i]){fill:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [stroke="#000" i],svg[stroke="#000" i]){stroke:#f5f5f5}
+html[data-ve-theme="night"] :where(svg [fill="#231f20" i],svg[fill="#231f20" i]){fill:#d8d8d8}
+html[data-ve-theme="night"] :where(svg [stroke="#231f20" i],svg[stroke="#231f20" i]){stroke:#d8d8d8}
+html[data-ve-theme="night"] :where(svg [fill="#bbb" i],svg[fill="#bbb" i]){fill:#484848}
+html[data-ve-theme="night"] :where(svg [stroke="#bbb" i],svg[stroke="#bbb" i]){stroke:#484848}
+html[data-ve-theme="night"] :where(svg [fill="#ccc" i],svg[fill="#ccc" i]){fill:#383838}
+html[data-ve-theme="night"] :where(svg [stroke="#ccc" i],svg[stroke="#ccc" i]){stroke:#383838}
+html[data-ve-theme="night"] :where(svg [fill="#ececec" i],svg[fill="#ececec" i]){fill:#1a1a1a}
+html[data-ve-theme="night"] :where(svg [stroke="#ececec" i],svg[stroke="#ececec" i]){stroke:#1a1a1a}
+html[data-ve-theme="night"] :where(svg [fill="#999" i],svg[fill="#999" i]){fill:#686868}
+html[data-ve-theme="night"] :where(svg [stroke="#999" i],svg[stroke="#999" i]){stroke:#686868}
+html[data-ve-theme="night"] :where(svg [fill="#444" i],svg[fill="#444" i]){fill:#b7b7b7}
+html[data-ve-theme="night"] :where(svg [stroke="#444" i],svg[stroke="#444" i]){stroke:#b7b7b7}
+html[data-ve-theme="night"] :where(svg [fill="#ddd" i],svg[fill="#ddd" i]){fill:#282828}
+html[data-ve-theme="night"] :where(svg [stroke="#ddd" i],svg[stroke="#ddd" i]){stroke:#282828}
+html[data-ve-theme="night"] :where(svg [fill="#888" i],svg[fill="#888" i]){fill:#787878}
+html[data-ve-theme="night"] :where(svg [stroke="#888" i],svg[stroke="#888" i]){stroke:#787878}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .order:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .order:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .share button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"]) .share a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .reading-language button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .order:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .order:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/agia.misofegari/"]) .share button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/anefeli/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/"]) .footer-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/"]) #categories a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/"]) #close:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/"]) #work-link:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/"]) .fallback-nav a:hover{color:#111}
+html[data-ve-theme="night"] body .ve-notice button:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"] body button.ve-control:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"] body > button#ve-back-to-top{color:#111}
+html[data-ve-theme="night"] body > button#ve-back-to-top:is(:hover,:active,:focus-visible){color:#111}
+html[data-ve-theme="night"] body main .ve-share-bar .ve-share-action:is(:hover,:focus-visible,:active){color:#111}
+html[data-ve-theme="night"] body main .ve-share-bar .ve-share-link:is(:hover,:focus-visible,:active){color:#111}
+html[data-ve-theme="night"] body #ve-search-dialog :is(button,a):hover{color:#111}
+html[data-ve-theme="night"] body #ve-search-dialog .ve-search-result:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"] body #ve-search-dialog mark{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/adilos.xronos/"],[data-ve-page="/anefeli/"],[data-ve-page="/behemoth/"],[data-ve-page="/bic/"],[data-ve-page="/chiography.project/"],[data-ve-page="/katakorifi.geitonia/"],[data-ve-page="/kill.the.jockey/"],[data-ve-page="/masterclass.portfolio.3-12/"],[data-ve-page="/meta.to.omega/"],[data-ve-page="/photologio.interview/"],[data-ve-page="/ta.skylia.gavgizoun.syllavista/"],[data-ve-page="/the.presidents.cake/"],[data-ve-page="/vice.interview/"],[data-ve-page="/wild.horse.nine/"]) nav.ve-section-nav > a:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .reading-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .quote-section button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .quote-section button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .text-share summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .share-options button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) .share-options a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/behemoth/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .reading-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .text-share summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .share-options button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .share-options a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .quote-section button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) .quote-section button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/bic/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) #toggle:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) summary:hover .sign{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) summary:focus-visible .sign{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) summary:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) #toggle:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"]) .reading-tools button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/books/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/chiography.project/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/cinema/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/contact/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/contact/"]) .contact-form button:not(:disabled):hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/contact/"]) .contact-status[data-state=success]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .view-switch button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .view-switch button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .reading-language button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .view-switch button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .book-room:last-child{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/elc.interview/"]) .wish{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/interviews/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/katakorifi.geitonia/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .reading-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .text-share summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .share-options button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .share-options a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .quote-section button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) .quote-section button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/kill.the.jockey/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) select:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) #lightbox button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) #walk-anatomy .wa-end{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) #walk-reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) #walk-reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/masterclass.portfolio.3-12/"]) #walk-reading-tools button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/meta.to.omega/"]) .calendar button.active{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/meta.to.omega/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photography/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/photologio.interview/"]) .reading-language button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"],[data-ve-page="/books/"],[data-ve-page="/cinema/"],[data-ve-page="/contact/"],[data-ve-page="/interviews/"],[data-ve-page="/photography/"],[data-ve-page="/workshops/"]) .latest:hover b{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"],[data-ve-page="/books/"],[data-ve-page="/cinema/"],[data-ve-page="/contact/"],[data-ve-page="/interviews/"],[data-ve-page="/photography/"],[data-ve-page="/workshops/"]) .back:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"],[data-ve-page="/books/"],[data-ve-page="/cinema/"],[data-ve-page="/contact/"],[data-ve-page="/interviews/"],[data-ve-page="/photography/"],[data-ve-page="/workshops/"]) .simiomatario .gr:after{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"],[data-ve-page="/books/"],[data-ve-page="/cinema/"],[data-ve-page="/contact/"],[data-ve-page="/interviews/"],[data-ve-page="/photography/"],[data-ve-page="/workshops/"]) .inside article a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/biography/"],[data-ve-page="/books/"],[data-ve-page="/cinema/"],[data-ve-page="/contact/"],[data-ve-page="/interviews/"],[data-ve-page="/photography/"],[data-ve-page="/workshops/"]) nav a:is(:hover,:focus-visible) .gr{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/privacy/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/privacy/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/privacy/"]) .lead:before{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/privacy/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/simiomatario/"]) .pagination button:hover:not(:disabled){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/simiomatario/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/ta.skylia.gavgizoun.syllavista/"]) button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/ta.skylia.gavgizoun.syllavista/"]) button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/ta.skylia.gavgizoun.syllavista/"]) .weather{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/ta.skylia.gavgizoun.syllavista/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .reading-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .quote-section button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .quote-section button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .text-share summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .share-options button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) .share-options a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/the.presidents.cake/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) a:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .reading-language button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .order:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .order:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/tsagieres/"]) .share button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/vice.interview/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/vice.interview/"]) .reading-tools button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/vice.interview/"]) .reading-tools button:focus-visible{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/vice.interview/"]) .reading-language button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .reading-controls button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .quote-section button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .quote-section button[aria-pressed=true]{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .text-share summary:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .share-options button:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) .share-options a:hover{color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/wild.horse.nine/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"]:is([data-ve-page="/workshops/"]) a.ve-home:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"] button#ve-back-to-top,html[data-ve-theme="night"] button#ve-back-to-top:is(:hover,:focus-visible,:active){background:#FFF44F;color:#111;border-color:#FFF44F}
+html[data-ve-theme="night"] button#ve-search-launch:is(:hover,:focus-visible){color:#111}
+html[data-ve-theme="night"] button#ve-search-launch:is(:hover,:focus-visible)::before{background:#FFF44F}
+html[data-ve-theme="night"] #ve-search-dialog .ve-search-result:is(:hover,:focus-visible) *{color:#111}
+html[data-ve-theme="night"] #ve-search-dialog mark{background:#FFF44F;color:#111}
+html[data-ve-theme="night"] :is(button,input,select,a,summary):focus-visible{outline-color:#FFF44F}
+body .ve-theme-tools{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 88px;width:88px;gap:0;pointer-events:auto}
+body .ve-theme-tools.ve-theme-home{margin-left:auto}
+body .ve-theme-tools button#ve-search-launch.ve-search-home{margin:0}
+body button#ve-theme-toggle{appearance:none;box-sizing:border-box;display:inline-grid;place-items:center;position:relative;isolation:isolate;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;margin:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--ve-c-111,#111);box-shadow:none;transform:none;cursor:pointer;pointer-events:auto;font:400 16px/1 Roboto,Arial,sans-serif}
+body button#ve-theme-toggle::before{content:"";position:absolute;inset:11px;box-sizing:border-box;border:1px solid currentColor;background:var(--ve-c-fff,#fff);pointer-events:none;z-index:-1}
+body button#ve-theme-toggle svg{width:13px;height:13px;display:block;pointer-events:none}
+body button#ve-theme-toggle:is(:hover,:focus-visible){background:transparent;color:#111}
+body button#ve-theme-toggle:is(:hover,:focus-visible)::before{background:#FFF44F}
+body button#ve-theme-toggle:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+html[data-ve-theme="night"] body button#ve-theme-toggle:focus-visible{outline-color:#FFF44F}
+@media(max-width:699px){
+ body .ve-theme-tools.ve-theme-home{margin-left:0}
+ body #world>header{gap:4px}
+ body #world>header .motto{min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){html.ve-theme-ready,html.ve-theme-ready body{transition:background-color .2s ease,color .2s ease}}
+@media(prefers-reduced-motion:reduce){html.ve-theme-ready,html.ve-theme-ready body{transition:none!important}}
+@media print{body .ve-theme-tools{display:none!important}}
