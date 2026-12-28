@@ -76,3 +76,7 @@ header,footer,#space{min-width:0;width:100%}
 
 /* Coordinates: explicit bilingual index label. */
 #coordinates .index-label{display:block;font-size:clamp(10px,.87vw,13px);line-height:1.15;font-weight:400;letter-spacing:.045em;white-space:nowrap;margin-top:3px}#coordinates .index-label b{font-weight:inherit}@media(max-width:699px){#coordinates .index-label{font-size:clamp(9px,2.4vw,11px);letter-spacing:.025em;margin-top:2px}}
+
+/* Home slideshow: silhouettes only. Remove the caption's reserved row on every screen. */
+#space{grid-template-rows:minmax(0,1fr)}
+#work-caption{display:none!important}
