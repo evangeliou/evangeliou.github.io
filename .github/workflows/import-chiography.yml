@@ -1,0 +1,48 @@
+name: Import CHIography into main site
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-chiography.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          repository: evangeliou/chiography.project
+          ref: 5cbeb8d45545c31b58c2f7ad04ecb3bb51c07ee7
+          path: chiography
+          persist-credentials: false
+      - name: Import and verify exact Git tree
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test ! -e site/chiography.project
+          mkdir site/chiography.project
+          git -C chiography archive HEAD | tar -xf - -C site/chiography.project
+          git -C site add -- chiography.project
+          expected=$(git -C chiography rev-parse HEAD^{tree})
+          actual=$(git -C site rev-parse "$(git -C site write-tree):chiography.project")
+          test "$expected" = "$actual"
+          echo "Verified identical tree: $actual"
+          echo "Imported $(git -C chiography ls-files | wc -l) tracked files"
+          printf '%s\n' "$expected" > site/chiography.project/migration-check.txt
+          git -C site add -- chiography.project/migration-check.txt
+          git -C site config user.name "github-actions[bot]"
+          git -C site config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C site commit -m "Import complete CHIography project into main website"
+          git -C site push origin HEAD:main
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
