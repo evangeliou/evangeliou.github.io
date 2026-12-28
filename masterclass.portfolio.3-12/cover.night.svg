@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 430" role="img" aria-labelledby="athens-title"><title id="athens-title">Η Αθήνα μέσα στην Αθήνα</title>
+<style>@keyframes city-rise{0%,100%{transform:translateY(25px)}35%,70%{transform:translateY(0)}}.inner-city{animation:city-rise 8s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}.inner-city.second{animation-delay:-2.7s}.inner-city.third{animation-delay:-5.3s}@media(prefers-reduced-motion:reduce){.inner-city{animation:none}.moving-light{display:none}.still-light{display:block!important}}</style>
+<g fill="#f5f5f5">
+<path d="M56 374V202H79V168H164V191H186V374Z M190 374V126H214V94H314V126H330V374Z M334 374V229H351V204H425V169H441V374Z M445 374V153H463V132H548V153H579V374Z"/>
+<path d="M258 94V42H264V94ZM222 56H287V60H222ZM230 45H280V49H230ZM247 36H251V69H247Z M275 36H279V69H275ZM505 132V82H510V132ZM481 95H535V99H481ZM488 86H530V90H488ZM494 79H498V109H494ZM520 79H524V109H520Z M111 168V127H115V168ZM91 137H133V141H91ZM99 129H128V133H99ZM101 124H104V149H101ZM122 124H125V149H122Z"/>
+</g>
+<g fill="#080808">
+<path d="M56 224H186V234H56ZM56 267H186V277H56ZM190 148H330V158H190ZM190 194H330V204H190ZM334 248H441V258H334ZM445 178H579V188H445ZM445 224H579V234H445Z"/>
+<path d="M72 241H91V258H72ZM106 241H125V258H106ZM145 241H164V258H145ZM208 166H230V185H208ZM250 166H272V185H250ZM290 166H312V185H290ZM464 196H484V215H464ZM501 196H521V215H501ZM540 196H560V215H540ZM350 266H369V284H350ZM385 266H403V284H385Z"/>
+</g>
+<defs><clipPath id="athens-neg-a"><rect x="70" y="286" width="102" height="88"/></clipPath><clipPath id="athens-neg-b"><rect x="206" y="220" width="110" height="154"/></clipPath><clipPath id="athens-neg-c"><rect x="460" y="248" width="102" height="126"/></clipPath></defs>
+<g fill="#080808">
+<g clip-path="url(#athens-neg-a)"><g class="inner-city"><path d="M70 374V333H81V319H96V330H104V301H123V339H136V318H151V307H164V341H172V374Z"/></g></g>
+<g clip-path="url(#athens-neg-b)"><g class="inner-city second"><path d="M206 374V305H219V280H235V303H243V267H269V291H280V318H291V277H307V305H316V374Z"/></g></g>
+<g clip-path="url(#athens-neg-c)"><g class="inner-city third"><path d="M460 374V321H473V302H492V328H500V268H520V298H534V312H548V286H562V374Z"/></g></g>
+</g>
+<g fill="#f5f5f5"><path d="M211 374V343H223V332H232V374ZM254 374V320H264V308H274V374ZM293 374V337H307V374ZM84 374V350H96V374ZM123 374V340H133V374ZM477 374V347H488V374ZM513 374V327H525V374ZM545 374V340H556V374Z"/></g>
+<rect class="still-light" x="250" y="166" width="22" height="19" fill="#FFF44F" style="display:none"/>
+<rect class="moving-light" x="250" y="166" width="22" height="19" fill="#FFF44F"><animate attributeName="x" values="250;250;106;106;501;501;385;385;250" keyTimes="0;.19;.25;.44;.50;.69;.75;.94;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/><animate attributeName="y" values="166;166;241;241;196;196;266;266;166" keyTimes="0;.19;.25;.44;.50;.69;.75;.94;1" calcMode="discrete" dur="12s" repeatCount="indefinite"/></rect>
+</svg>
