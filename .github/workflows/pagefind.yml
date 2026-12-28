@@ -1,0 +1,71 @@
+name: Refresh Pagefind index
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'sitemap.xml'
+      - 'tools/search/**'
+      - '.github/workflows/pagefind.yml'
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: pagefind-index-main
+  cancel-in-progress: false
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Checkout public CHIography source
+        uses: actions/checkout@v4
+        with:
+          repository: evangeliou/chiography.project
+          ref: main
+          path: chiography
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned indexer
+        run: npm ci --ignore-scripts --prefix site/tools/search --no-audit --no-fund
+      - name: Rebuild index from both sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          node site/tools/search/build.mjs site chiography "$RUNNER_TEMP/pagefind"
+          node site/tools/search/check.mjs "$RUNNER_TEMP/pagefind"
+          rm -rf site/pagefind
+          mv "$RUNNER_TEMP/pagefind" site/pagefind
+      - name: Publish only changed index files
+        working-directory: site
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -A -- pagefind
+          if git diff --cached --quiet; then
+            echo "Index already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Pagefind search index"
+          # Do not bypass branch protection or overwrite concurrent user edits.
+          git push origin HEAD:main
+          # A GITHUB_TOKEN push alone does not trigger branch-based Pages deployment.
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
