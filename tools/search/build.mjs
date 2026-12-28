@@ -30,7 +30,7 @@ const textOf=($,node)=>{
   const block=/^(?:p|div|section|article|h[1-6]|li|figure|figcaption|blockquote|br|tr|td|dt|dd|details|summary|header|main|body)$/.test(n.name||'');
   if(block)parts.push(' ');for(const child of n.children||[])walk(child);if(block)parts.push(' ');
  }
- walk(node);return clean(parts.join(''));
+ walk(node);return clean(parts.join(' ')).replace(/\s+([.,;:!?»])/g,'$1').replace(/«\s+/g,'«');
 };
 // The interactive book has published poems in a JSON array, not all rendered at once.
 function jsonValue(source,marker){
