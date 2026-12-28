@@ -307,3 +307,92 @@ update(read());
  });
  new MutationObserver(()=>groups.forEach(g=>g.labels())).observe(root,{attributes:true,attributeFilter:['lang']});
 })();
+
+/* Site-wide private Pagefind search. No query logging or external search requests. */
+(()=>{
+'use strict';
+if(document.getElementById('ve-search-launch'))return;
+const root=document.documentElement;
+const launch=document.createElement('button');
+launch.type='button';launch.id='ve-search-launch';launch.className='ve-search-launch';
+launch.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.4 15.4 5 5"/></svg>';
+launch.setAttribute('aria-haspopup','dialog');launch.setAttribute('aria-controls','ve-search-dialog');
+const coordinates=document.getElementById('coordinates');
+const homeLink=document.querySelector('main > a.ve-home, main > a[href="/"]');
+const nav=document.querySelector('nav.ve-section-nav, nav[aria-label="Πλοήγηση ενότητας"], nav[aria-label="Section navigation"]');
+const header=document.querySelector('header');
+if(coordinates){coordinates.before(launch);launch.classList.add('ve-search-home')}
+else if(nav){nav.append(launch);nav.classList.add('ve-search-nav')}
+else if(homeLink){const wrap=document.createElement('div');wrap.className='ve-search-nav ve-search-nav-wrap';homeLink.before(wrap);wrap.append(homeLink,launch)}
+else if(header&&header.querySelector('a[href="/"]')){header.append(launch);header.classList.add('ve-search-nav')}
+else{const wrap=document.createElement('div');wrap.className='ve-search-nav ve-search-nav-wrap';wrap.append(launch);(document.querySelector('main')||document.body).prepend(wrap)}
+const dialog=document.createElement('dialog');dialog.id='ve-search-dialog';dialog.setAttribute('aria-labelledby','ve-search-title');
+dialog.innerHTML='<div class="ve-search-shell"><div class="ve-search-head"><h2 id="ve-search-title"></h2><button type="button" class="ve-search-close" aria-label="Close">×</button></div><div class="ve-search-field"><label for="ve-search-query" class="ve-search-visually-hidden"></label><input id="ve-search-query" type="search" autocomplete="off" spellcheck="false" maxlength="160" placeholder=""><button type="button" class="ve-search-clear" hidden>×</button></div><div class="ve-search-tools"><label for="ve-search-category" class="ve-search-visually-hidden"></label><select id="ve-search-category"></select><output class="ve-search-status" aria-live="polite"></output></div><div class="ve-search-results"></div><button type="button" class="ve-search-more" hidden></button></div>';
+document.body.append(dialog);
+const q=dialog.querySelector('#ve-search-query'),category=dialog.querySelector('#ve-search-category'),results=dialog.querySelector('.ve-search-results'),status=dialog.querySelector('.ve-search-status'),more=dialog.querySelector('.ve-search-more'),clear=dialog.querySelector('.ve-search-clear'),close=dialog.querySelector('.ve-search-close');
+const categories={all:['ΟΛΑ ΤΑ ΕΡΓΑ','ALL WORKS'],poetry:['ΠΟΙΗΣΗ','POETRY'],essay:['ΔΟΚΙΜΙΑ','ESSAYS'],interview:['ΣΥΝΕΝΤΕΥΞΕΙΣ','INTERVIEWS'],photo:['ΦΩΤΟΓΡΑΦΙΑ','PHOTOGRAPHY'],cinema:['ΚΙΝΗΜΑΤΟΓΡΑΦΟΣ','CINEMA'],workshop:['ΕΡΓΑΣΤΗΡΙΑ','WORKSHOPS'],bio:['ΒΙΟΓΡΑΦΙΚΟ','BIOGRAPHY'],other:['ΛΟΙΠΑ ΕΡΓΑ','OTHER WORKS']};
+const translations={el:{title:'ΑΝΑΖΗΤΗΣΗ / SEARCH',open:'Αναζήτηση στον ιστότοπο',placeholder:'Τι αναζητάς;',input:'Λέξη ή φράση αναζήτησης',category:'Κατηγορία έργου',clear:'Καθαρισμός αναζήτησης',close:'Κλείσιμο αναζήτησης',hint:'Πληκτρολόγησε μια λέξη ή φράση.',loading:'Αναζήτηση…',none:'Δεν βρέθηκαν αποτελέσματα.',error:'Η αναζήτηση δεν είναι προσωρινά διαθέσιμη. Δοκίμασε ξανά.',more:'ΠΕΡΙΣΣΟΤΕΡΑ ΑΠΟΤΕΛΕΣΜΑΤΑ',count:n=>n===1?'1 ΑΠΟΤΕΛΕΣΜΑ':n+' ΑΠΟΤΕΛΕΣΜΑΤΑ'},en:{title:'SEARCH / ΑΝΑΖΗΤΗΣΗ',open:'Search the website',placeholder:'What are you looking for?',input:'Search words or phrase',category:'Work category',clear:'Clear search',close:'Close search',hint:'Type a word or phrase.',loading:'Searching…',none:'No results found.',error:'Search is temporarily unavailable. Please try again.',more:'MORE RESULTS',count:n=>n===1?'1 RESULT':n+' RESULTS'}};
+const lang=()=>root.lang.toLowerCase().startsWith('en')?'en':'el';
+const word=()=>translations[lang()];
+const catLabel=k=>(categories[k]||categories.other)[lang()==='en'?1:0];
+const normalize=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ');
+let enginePromise=null,sequence=0,timer=0,current=[],shown=0,total=0,state='hint',previousFocus=null;
+function labels(){
+ const t=word(),selected=category.value||'all';
+ launch.title=t.open+' (Ctrl/⌘ K)';launch.setAttribute('aria-label',t.open);
+ dialog.querySelector('#ve-search-title').textContent=t.title;
+ dialog.querySelector('label[for="ve-search-query"]').textContent=t.input;q.placeholder=t.placeholder;
+ dialog.querySelector('label[for="ve-search-category"]').textContent=t.category;
+ close.setAttribute('aria-label',t.close);clear.setAttribute('aria-label',t.clear);more.textContent=t.more;
+ category.replaceChildren(...Object.keys(categories).map(k=>{const o=document.createElement('option');o.value=k;o.textContent=catLabel(k);return o}));category.value=selected;
+ status.textContent=state==='count'?t.count(total):t[state]||'';
+ for(const item of results.querySelectorAll('[data-ve-category]'))item.textContent=catLabel(item.dataset.veCategory);
+}
+function setStatus(s){state=s;status.textContent=s==='count'?word().count(total):word()[s]||''}
+function engine(){if(!enginePromise)enginePromise=import('/pagefind/pagefind.js?v=1.6.0').then(async p=>{await p.options({basePath:'/pagefind/',baseUrl:'/',exactDiacritics:false});return p}).catch(e=>{enginePromise=null;throw e});return enginePromise}
+function safeUrl(url){try{const u=new URL(url,location.origin);return u.origin===location.origin?u.pathname+u.search+u.hash:null}catch{return null}}
+function addResult(d){
+ const href=safeUrl(d.url);if(!href)return;
+ const a=document.createElement('a');a.className='ve-search-result';a.href=href;
+ const tag=document.createElement('small');tag.dataset.veCategory=d.meta?.category||'other';tag.textContent=catLabel(tag.dataset.veCategory);
+ const title=document.createElement('strong');title.textContent=(lang()==='en'&&d.meta?.title_en)||d.meta?.title||href;
+ const arrow=document.createElement('span');arrow.className='ve-search-arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
+ const desc=document.createElement('span');desc.className='ve-search-excerpt';
+ // Pagefind escapes excerpt content and inserts only mark tags; render only text and marks.
+ const template=document.createElement('template');template.innerHTML=d.excerpt||'';
+ for(const node of template.content.childNodes){if(node.nodeType===3)desc.append(document.createTextNode(node.textContent));else if(node.nodeName==='MARK'){const mark=document.createElement('mark');mark.textContent=node.textContent;desc.append(mark)}else desc.append(document.createTextNode(node.textContent||''))}
+ a.append(tag,title,arrow,desc);results.append(a);
+}
+async function renderMore(){const seq=sequence;more.disabled=true;const slice=current.slice(shown,shown+12);try{const data=await Promise.all(slice.map(x=>typeof x.data==='function'?x.data():x));if(seq!==sequence)return;data.forEach(addResult);shown+=slice.length;more.hidden=shown>=current.length}catch{if(seq===sequence)setStatus('error')}finally{more.disabled=false}}
+async function search(){
+ const seq=++sequence,term=q.value.trim(),filter=category.value;clear.hidden=!q.value;
+ results.replaceChildren();more.hidden=true;current=[];shown=0;total=0;
+ if(!term){setStatus('hint');return}
+ setStatus('loading');
+ try{
+  const p=await engine();const response=await p.search(term,filter==='all'?{}:{filters:{category:filter}});
+  if(seq!==sequence)return;total=response.results.length;if(!total){setStatus('none');return}
+  // Promote matching titles without discarding Pagefind's relevance order for content matches.
+  const first=await Promise.all(response.results.slice(0,40).map(x=>x.data()));if(seq!==sequence)return;
+  const n=normalize(term);const rank=d=>{const t=normalize((d.meta?.title||'')+' '+(d.meta?.title_en||''));return t.startsWith(n)?2:t.includes(n)?1:0};
+  first.sort((a,b)=>rank(b)-rank(a));current=[...first,...response.results.slice(40)];setStatus('count');await renderMore();
+ }catch{if(seq===sequence)setStatus('error')}
+}
+function queue(){clearTimeout(timer);sequence++;clear.hidden=!q.value;timer=setTimeout(search,120)}
+function openSearch(){
+ if(dialog.open)return;previousFocus=document.activeElement;labels();
+ if(typeof dialog.showModal==='function')dialog.showModal();else dialog.open=true;
+ engine().catch(()=>{});q.focus({preventScroll:true});
+}
+function closeSearch(){if(!dialog.open)return;if(typeof dialog.close==='function')dialog.close();else{dialog.open=false;previousFocus?.focus?.()}}
+launch.addEventListener('click',openSearch);close.addEventListener('click',closeSearch);
+dialog.addEventListener('close',()=>previousFocus?.focus?.({preventScroll:true}));
+dialog.addEventListener('click',e=>{if(e.target===dialog)closeSearch()});
+q.addEventListener('input',queue);category.addEventListener('change',queue);more.addEventListener('click',renderMore);
+clear.addEventListener('click',()=>{q.value='';queue();q.focus()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){const a=results.querySelector('a');if(a){e.preventDefault();a.focus()}}});
+results.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;const links=[...results.querySelectorAll('a')],i=links.indexOf(document.activeElement);if(i<0)return;e.preventDefault();if(e.key==='ArrowUp'&&i===0)q.focus();else links[Math.max(0,Math.min(links.length-1,i+(e.key==='ArrowDown'?1:-1)))].focus()});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}else if(e.key==='Escape'&&dialog.open&&typeof dialog.showModal!=='function'){e.preventDefault();closeSearch()}});
+new MutationObserver(()=>{labels();if(dialog.open&&q.value.trim())queue()}).observe(root,{attributes:true,attributeFilter:['lang']});
+labels();
+})();
