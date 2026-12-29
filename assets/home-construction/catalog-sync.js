@@ -25,10 +25,17 @@
    if(v.length!==4||v.some(x=>!Number.isFinite(x))||v[2]<=0||v[3]<=0)throw Error("Missing viewBox");
    for(const node of svg.querySelectorAll("script,foreignObject,iframe,object,embed"))node.remove();
    for(const node of [svg,...svg.querySelectorAll("*")])for(const attr of [...node.attributes])if(/^on/i.test(attr.name))node.removeAttribute(attr.name);
+   // Remove only an opaque white canvas backplate, including legacy cropped viewBoxes.
+   // Preserve the artwork's internal white details, strokes, masks and animation.
+   const white=s=>/^(?:white|#fff(?:fff)?|rgb\(\s*255\s*,\s*255\s*,\s*255\s*\))$/i.test((s||"").trim());
+   const coordinate=(el,name,origin,size,fallback)=>{const a=el.getAttribute(name);if(a===null)return fallback;if(a.endsWith("%"))return (name==="x"||name==="y"?origin:0)+parseFloat(a)*size/100;return Number(a)};
    for(const r of [...svg.children].filter(e=>e.localName==="rect")){
-     const f=(r.getAttribute("fill")||"").toLowerCase();
-     if(["white","#fff","#ffffff"].includes(f)&&Number(r.getAttribute("width"))===v[2]&&Number(r.getAttribute("height"))===v[3]&&Number(r.getAttribute("x")||0)===v[0]&&Number(r.getAttribute("y")||0)===v[1])r.remove();
+     const f=r.getAttribute("fill")||r.style.fill;
+     const x=coordinate(r,"x",v[0],v[2],0),y=coordinate(r,"y",v[1],v[3],0);
+     const w=coordinate(r,"width",0,v[2],0),h=coordinate(r,"height",0,v[3],0);
+     if(white(f)&&!r.hasAttribute("transform")&&!r.hasAttribute("rx")&&!r.hasAttribute("ry")&&x<=v[0]&&y<=v[1]&&x+w>=v[0]+v[2]&&y+h>=v[1]+v[3])r.remove();
    }
+   if(white(svg.style.backgroundColor))svg.style.backgroundColor="transparent";
    svg.setAttribute("width",String(v[2]));svg.setAttribute("height",String(v[3]));
    const src=new XMLSerializer().serializeToString(svg);
    return {svg,v,src};
