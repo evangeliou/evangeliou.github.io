@@ -5,7 +5,7 @@ html body footer.has-notice{flex-wrap:wrap}
 
 /* Unified long-form reading typography, based on VICE. */
 body:has(.reading-tools) main p,body:has(.reading-tools) details p{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
-body:has(.reading-tools) main p:not(figure p):not(.hero p),body:has(.reading-tools) details p{font-size:clamp(18px,2vw,24px)}
+body:has(.reading-tools) main p:not(figure p):not(.hero p),body:has(.reading-tools) details p{font-size:calc(clamp(18px,2vw,24px) * var(--reading-scale,1))}
 body:has(.reading-tools) main p:not(figure p):not(.hero p){margin-bottom:1.3em}
 body article{font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;font-size:calc(clamp(18px,2vw,24px) * var(--reading-scale,1))}
 body article p:not(figure p):not(.related p):not(.text-share p){font-family:Roboto,Arial,sans-serif;font-weight:300;line-height:1.65;text-align:justify}
