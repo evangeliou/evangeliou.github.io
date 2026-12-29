@@ -31,3 +31,21 @@ body button#ve-theme-toggle:focus-visible{outline:2px solid currentColor;outline
 @media(prefers-reduced-motion:no-preference){html.ve-theme-ready,html.ve-theme-ready body{transition:background-color .2s ease}}
 @media(prefers-reduced-motion:reduce){html.ve-theme-ready,html.ve-theme-ready body{transition:none!important}}
 @media print{body .ve-theme-tools{display:none!important}}
+
+/* NIGHT: increase text contrast on the twilight canvas; no artwork/color-token changes. */
+html[data-ve-theme="night"][data-ve-page="/tsagieres/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/adilos.xronos/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/the.presidents.cake/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/agia.misofegari/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/wild.horse.nine/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/kill.the.jockey/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/behemoth/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/bic/"] .subtitle,
+html[data-ve-theme="night"][data-ve-page="/the.presidents.cake/"] .related small,
+html[data-ve-theme="night"][data-ve-page="/wild.horse.nine/"] .related small,
+html[data-ve-theme="night"][data-ve-page="/behemoth/"] .related small,
+html[data-ve-theme="night"][data-ve-page="/bic/"] .related small,
+html[data-ve-theme="night"][data-ve-page="/simiomatario/"] .meta,
+html[data-ve-theme="night"][data-ve-page="/chiography.project/"] :is(.empty,.langswitch button,.filters button,.dataintro span,.datahero p span,.datagroup h3 span,.datacell small,.datalang button),
+html[data-ve-theme="night"][data-ve-page="/"] .ve-site-credit,
+html[data-ve-theme="night"] body #ve-search-dialog #ve-search-query::placeholder{color:#303030}

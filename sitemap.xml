@@ -21,6 +21,7 @@
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/books/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/books/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/chiography.project/</loc>
@@ -143,6 +144,7 @@
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/cinema/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/cinema/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/contact/</loc>
@@ -160,18 +162,23 @@
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/meta.to.omega/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/meta.to.omega/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/photography/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/photography/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/privacy/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/privacy/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/simiomatario/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/simiomatario/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/ta.skylia.gavgizoun.syllavista/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/ta.skylia.gavgizoun.syllavista/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/the.presidents.cake/</loc>
@@ -189,6 +196,7 @@
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/workshops/</loc>
+    <image:image><image:loc>https://vangelisevangeliou.site/workshops/share-cover.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://vangelisevangeliou.site/elc.interview/</loc>
