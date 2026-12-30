@@ -13,6 +13,7 @@
 - /cinema/ → ΚΙΝΗΜΑΤΟΓΡΑΦΟΣ
 - /simiomatario/ → ΣΗΜΕΙΩΜΑΤΑΡΙΟ
 - /interviews/ → ΣΥΝΕΝΤΕΥΞΕΙΣ
+- /on.the.work/ → ΠΕΡΙ ΤΟΥ ΕΡΓΟΥ
 - /workshops/ → ΕΡΓΑΣΤΗΡΙΑ
 - /biography/ → ΒΙΟΓΡΑΦΙΚΟ
 - /contact/ → ΕΠΙΚΟΙΝΩΝΙΑ

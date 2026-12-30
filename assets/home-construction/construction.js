@@ -1,7 +1,7 @@
 "use strict";
 const base="https://vangelisevangeliou.site", artworks=window.ART.art.filter(x=>x[3]!=="/contact/");
 const q=s=>document.querySelector(s), stage=q("#space"), body=q("#art-body"), anchor=q("#artwork"), caption=q("#work-caption"), workLink=q("#work-link"), menu=q("#index"), menuBtn=q("#coordinates");
-const links=[["ΒΙΒΛΙΑ","BOOKS","/books/"],["ΦΩΤΟΓΡΑΦΙΑ","PHOTOGRAPHY","/photography/"],["ΚΙΝΗΜΑΤΟΓΡΑΦΟΣ","CINEMA","/cinema/"],["ΣΗΜΕΙΩΜΑΤΑΡΙΟ","NOTEBOOK","/simiomatario/"],["ΣΥΝΕΝΤΕΥΞΕΙΣ","INTERVIEWS","/interviews/"],["ΕΡΓΑΣΤΗΡΙΑ","WORKSHOPS","/workshops/"],["ΒΙΟΓΡΑΦΙΚΟ","BIOGRAPHY","/biography/"],["ΕΠΙΚΟΙΝΩΝΙΑ","CONTACT","/contact/"]];
+const links=[["ΒΙΒΛΙΑ","BOOKS","/books/"],["ΦΩΤΟΓΡΑΦΙΑ","PHOTOGRAPHY","/photography/"],["ΚΙΝΗΜΑΤΟΓΡΑΦΟΣ","CINEMA","/cinema/"],["ΣΗΜΕΙΩΜΑΤΑΡΙΟ","NOTEBOOK","/simiomatario/"],["ΣΥΝΕΝΤΕΥΞΕΙΣ","INTERVIEWS","/interviews/"],["ΠΕΡΙ ΤΟΥ ΕΡΓΟΥ","ON THE WORK","/on.the.work/"],["ΕΡΓΑΣΤΗΡΙΑ","WORKSHOPS","/workshops/"],["ΒΙΟΓΡΑΦΙΚΟ","BIOGRAPHY","/biography/"],["ΕΠΙΚΟΙΝΩΝΙΑ","CONTACT","/contact/"]];
 function menuLink(gr,en,url){const a=document.createElement("a");a.href=base+url;a.textContent=gr;const span=document.createElement("span");span.lang="en";span.textContent=en;a.append(span);return a}
 if(!q("#categories").children.length)links.forEach(x=>q("#categories").append(menuLink(...x)));
 const NS="http://www.w3.org/2000/svg";

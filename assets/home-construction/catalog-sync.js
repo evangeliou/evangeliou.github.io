@@ -6,7 +6,7 @@
  const raw="/";
  const site="https://vangelisevangeliou.site/";
  const known=new Set(window.ART.art.map(a=>a[3]));known.add("/contact/");
- const categories=[["books","BOOKS"],["photography","PHOTOGRAPHY"],["cinema","CINEMA"],["interviews","INTERVIEWS"],["workshops","WORKSHOPS"]];
+ const categories=[["books","BOOKS"],["photography","PHOTOGRAPHY"],["cinema","CINEMA"],["interviews","INTERVIEWS"],["on.the.work","ON THE WORK"],["workshops","WORKSHOPS"]];
  const parser=new DOMParser();
  const validPath=p=>typeof p==="string"&&/^\/[a-zA-Z0-9._/-]+\/$/.test(p)&&!p.includes("..")&&!/^\/(?:contact|epikoinonia)\//i.test(p);
  const assetPath=p=>typeof p==="string"&&/^\/[a-zA-Z0-9._/-]+\.(?:svg|png|webp|jpe?g)$/i.test(p)&&!p.includes("..");
